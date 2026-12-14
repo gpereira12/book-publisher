@@ -1,0 +1,187 @@
+book_slug: cronicas_chinesas_para_pequenos_guerreiros
+chapter: conto_01
+scenes:
+  - scene_id: c01_s01_abertura
+    text_ref:
+      file: texto_revisado.md
+      anchor: "# O Mestre da Fronteira e o Cavalo de Vento"
+      lines: [34, 45]
+    location_sprite:
+      path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/stage_vila_fronteira_master.png
+      sha256: 6e54f957b307e2d1f7c8f2bc462bcb31d0d329e4e87ed97aa738155deea1dce3
+      status: approved
+    character_sprites:
+      - id: sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_sai_weng.png
+        sha256: 0414cfb31c09310848da8323b91532f402be901ee0786bee21aaf7c03e622e0f
+        status: approved
+      - id: cavalos
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_cavalos.png
+        sha256: bb9d2c87620c85cd8799d8b0464257df1dbf538a16a99d763f9136d1aee3e441
+        status: approved
+    prop_sprites:
+      - id: arquitetura_elementos
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/env_arquitetura_elementos.png
+        sha256: 3bc8ae979138b2b4d15653dd58e77b43990f9bdee4705be44090b95f1b178528
+        status: approved
+    text_zone: "upper_third_sky, bottom_right"
+    gutter_safe_pct: 10
+    image_path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/scenes/c01_s01_abertura.png
+
+  - scene_id: c01_s02_fuga_cha
+    text_ref:
+      file: texto_revisado.md
+      anchor: "Estava sentado, bebendo seu chá."
+      lines: [47, 52]
+    location_sprite:
+      path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/stage_vila_fronteira_master.png
+      sha256: 6e54f957b307e2d1f7c8f2bc462bcb31d0d329e4e87ed97aa738155deea1dce3
+      status: approved
+    character_sprites:
+      - id: sai_weng_cha
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_sai_weng_cha.png
+        sha256: 399abaec8b60de6e4cc2f1a73bd7e4b72834787e432c83b127e9276617b027db
+        status: approved
+      - id: aldeoes
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_aldeoes_soldados.png
+        sha256: 357ca50fc988b8ff12b9188c2c86c339517408a68bb76d6e6854df0be5f22787
+        status: approved
+    prop_sprites:
+      - id: arquitetura_elementos
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/env_arquitetura_elementos.png
+        sha256: 3bc8ae979138b2b4d15653dd58e77b43990f9bdee4705be44090b95f1b178528
+        status: approved
+    text_zone: "upper_sky"
+    gutter_safe_pct: 10
+    image_path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/scenes/c01_s02_fuga_cha.png
+
+  - scene_id: c01_s03_retorno_egua
+    text_ref:
+      file: texto_revisado.md
+      anchor: "Sai Weng sorriu levemente, feliz com a beleza dos animais"
+      lines: [55, 62]
+    location_sprite:
+      path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/stage_vila_fronteira_master.png
+      sha256: 6e54f957b307e2d1f7c8f2bc462bcb31d0d329e4e87ed97aa738155deea1dce3
+      status: approved
+    character_sprites:
+      - id: sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_sai_weng.png
+        sha256: 0414cfb31c09310848da8323b91532f402be901ee0786bee21aaf7c03e622e0f
+        status: approved
+      - id: cavalos
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_cavalos.png
+        sha256: bb9d2c87620c85cd8799d8b0464257df1dbf538a16a99d763f9136d1aee3e441
+        status: approved
+    prop_sprites:
+      - id: fundos_ceus
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/env_fundos_ceus.png
+        sha256: 9f76b34fdc15d95d81e599383a03ca6c174ff27ebd25b329c23dfe5245cb2a82
+        status: approved
+    text_zone: "upper_sky, outer_margins"
+    gutter_safe_pct: 10
+    image_path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/scenes/c01_s03_retorno_egua.png
+
+  - scene_id: c01_s04_queda
+    text_ref:
+      file: texto_revisado.md
+      anchor: "O filho de Sai Weng, um jovem forte e impetuoso"
+      lines: [63, 68]
+    location_sprite:
+      path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/stage_vila_fronteira_master.png
+      sha256: 6e54f957b307e2d1f7c8f2bc462bcb31d0d329e4e87ed97aa738155deea1dce3
+      status: approved
+    character_sprites:
+      - id: filho_sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_filho_sai_weng.png
+        sha256: 8e1e88701876990701d426a38a532bd31d0cb8991789cd0ad29d062011fe31f1
+        status: approved
+      - id: cavalos
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_cavalos.png
+        sha256: bb9d2c87620c85cd8799d8b0464257df1dbf538a16a99d763f9136d1aee3e441
+        status: approved
+    prop_sprites: []
+    text_zone: "upper_left_sky, lower_right"
+    gutter_safe_pct: 10
+    image_path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/scenes/c01_s04_queda.png
+
+  - scene_id: c01_s05_cuidado_firme
+    text_ref:
+      file: texto_revisado.md
+      anchor: "Sai Weng sentiu uma dor profunda no peito ao ver o filho ferido"
+      lines: [69, 73]
+    location_sprite:
+      path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/stage_vila_fronteira_master.png
+      sha256: 6e54f957b307e2d1f7c8f2bc462bcb31d0d329e4e87ed97aa738155deea1dce3
+      status: approved
+    character_sprites:
+      - id: sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_sai_weng.png
+        sha256: 0414cfb31c09310848da8323b91532f402be901ee0786bee21aaf7c03e622e0f
+        status: approved
+      - id: filho_sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_filho_sai_weng.png
+        sha256: 8e1e88701876990701d426a38a532bd31d0cb8991789cd0ad29d062011fe31f1
+        status: approved
+    prop_sprites:
+      - id: arquitetura_elementos
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/env_arquitetura_elementos.png
+        sha256: 3bc8ae979138b2b4d15653dd58e77b43990f9bdee4705be44090b95f1b178528
+        status: approved
+    text_zone: "upper_sky"
+    gutter_safe_pct: 10
+    image_path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/scenes/c01_s05_cuidado_firme.png
+
+  - scene_id: c01_s06_tambores_guerra
+    text_ref:
+      file: texto_revisado.md
+      anchor: "Mas o filho de Sai Weng ficou."
+      lines: [74, 77]
+    location_sprite:
+      path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/stage_vila_fronteira_master.png
+      sha256: 6e54f957b307e2d1f7c8f2bc462bcb31d0d329e4e87ed97aa738155deea1dce3
+      status: approved
+    character_sprites:
+      - id: sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_sai_weng.png
+        sha256: 0414cfb31c09310848da8323b91532f402be901ee0786bee21aaf7c03e622e0f
+        status: approved
+      - id: filho_sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_filho_sai_weng.png
+        sha256: 8e1e88701876990701d426a38a532bd31d0cb8991789cd0ad29d062011fe31f1
+        status: approved
+      - id: soldados
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_aldeoes_soldados.png
+        sha256: 357ca50fc988b8ff12b9188c2c86c339517408a68bb76d6e6854df0be5f22787
+        status: approved
+    prop_sprites: []
+    text_zone: "upper_sky"
+    gutter_safe_pct: 10
+    image_path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/scenes/c01_s06_tambores_guerra.png
+
+  - scene_id: c01_s07_colheita_sabedoria
+    text_ref:
+      file: texto_revisado.md
+      anchor: "ele venceu o destino porque nunca lutou contra ele"
+      lines: [78, 79]
+    location_sprite:
+      path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/stage_vila_fronteira_master.png
+      sha256: 6e54f957b307e2d1f7c8f2bc462bcb31d0d329e4e87ed97aa738155deea1dce3
+      status: approved
+    character_sprites:
+      - id: sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_sai_weng.png
+        sha256: 0414cfb31c09310848da8323b91532f402be901ee0786bee21aaf7c03e622e0f
+        status: approved
+      - id: filho_sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_filho_sai_weng.png
+        sha256: 8e1e88701876990701d426a38a532bd31d0cb8991789cd0ad29d062011fe31f1
+        status: approved
+    prop_sprites:
+      - id: fundos_ceus
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/env_fundos_ceus.png
+        sha256: 9f76b34fdc15d95d81e599383a03ca6c174ff27ebd25b329c23dfe5245cb2a82
+        status: approved
+    text_zone: "upper_sky, outer_margins"
+    gutter_safe_pct: 10
+    image_path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/scenes/c01_s07_colheita_sabedoria.png
