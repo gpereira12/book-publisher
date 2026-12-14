@@ -65,3 +65,36 @@ def calculate_spine_width_mm(
     sheets = math.ceil(page_count / 2.0)
     spine_mm = sheets * factor
     return round(max(3.0, spine_mm), 2)
+
+
+def validate_cover_physical_width(
+    cover_pdf: Path,
+    *,
+    page_width_mm: float,
+    spine_mm: float,
+    bleed_mm: float,
+    flap_mm: float = 0.0,
+    hinge_mm: float = 0.0,
+    tolerance_mm: float = 0.5,
+) -> Dict[str, Any]:
+    """Valida a largura física do PDF de capa aberta (2*largura + lombada + 2*sangria [+ orelhas/calhas])."""
+    from pypdf import PdfReader
+
+    reader = PdfReader(str(cover_pdf))
+    if not reader.pages:
+        raise ValueError(f"PDF de capa vazio: {cover_pdf}")
+    box = reader.pages[0].get("/MediaBox") or reader.pages[0].mediabox
+    width_pt = float(box[2]) - float(box[0])
+    actual_width_mm = round(width_pt * 25.4 / 72.0, 2)
+    expected_width_mm = round(
+        (2.0 * page_width_mm) + spine_mm + (2.0 * bleed_mm) + (2.0 * flap_mm) + (2.0 * hinge_mm),
+        2,
+    )
+    diff_mm = round(abs(actual_width_mm - expected_width_mm), 2)
+    return {
+        "valid": diff_mm <= tolerance_mm,
+        "actual_width_mm": actual_width_mm,
+        "expected_width_mm": expected_width_mm,
+        "diff_mm": diff_mm,
+        "tolerance_mm": tolerance_mm,
+    }

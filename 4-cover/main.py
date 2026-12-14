@@ -14,10 +14,10 @@ from pathlib import Path
 from typing import Dict, Any
 import yaml
 
-from spine_calculator import count_pdf_pages, calculate_spine_width_mm
+from spine_calculator import count_pdf_pages, calculate_spine_width_mm, validate_cover_physical_width
 from design_engine.engine_html import render_html_cover
 from design_engine.engine_typst import render_typst_cover
-from design_engine.cover_spec import validate_config
+from design_engine.cover_spec import build_cover_spec, validate_config
 
 
 def load_yaml(path: Path) -> Dict[str, Any]:
@@ -33,6 +33,7 @@ def main() -> None:
     parser.add_argument("--engine", choices=["auto", "html", "typst"], default="auto", help="Força o uso do Motor A (html) ou Motor B (typst)")
     parser.add_argument("--preflight", action="store_true", help="Valida configuração, assets e geometria; não renderiza a capa")
     parser.add_argument("--strict", action="store_true", help="Interrompe em warnings do preflight e não aceita fallback de contagem de páginas")
+    parser.add_argument("--proof", action="store_true", help="Exibe guias tracejadas de orelha/calha (apenas prova visual)")
     args = parser.parse_args()
 
     book_dir = Path("inputs") / args.book_dir
@@ -99,12 +100,31 @@ def main() -> None:
 
     if use_html:
         print("🚀 [Motor A] Selecionado: HTML5/CSS3 + Playwright (Full-Bleed / Ilustrado)")
-        out_pdf = render_html_cover(config, spine_mm, book_dir)
+        out_pdf = render_html_cover(config, spine_mm, book_dir, proof=args.proof)
     else:
         print("⚡ [Motor B] Selecionado: Typst Presets (Minimalista / Tipográfico)")
         out_pdf = render_typst_cover(config, spine_mm, book_dir)
 
     print(f"✨ [Cover] Capa Horizontal Aberta gerada com sucesso em: {out_pdf}")
+
+    spec = build_cover_spec(config, spine_mm)
+    width_check = validate_cover_physical_width(
+        Path(out_pdf),
+        page_width_mm=spec.page_w_mm,
+        spine_mm=spec.spine_mm,
+        bleed_mm=spec.bleed_mm,
+        flap_mm=spec.flap_mm,
+        hinge_mm=spec.hinge_mm,
+        tolerance_mm=0.5,
+    )
+    if not width_check["valid"]:
+        print(
+            f"❌ [Cover] Largura física inválida em {out_pdf}: "
+            f"atual={width_check['actual_width_mm']}mm, esperada={width_check['expected_width_mm']}mm "
+            f"(diferença={width_check['diff_mm']}mm > {width_check['tolerance_mm']}mm).",
+            file=sys.stderr,
+        )
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":

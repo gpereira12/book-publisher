@@ -18,3 +18,26 @@ termos_anacronicos_proibidos:
   - "copo de vidro"
   - "geladeira"
   - "relógio de pulso"
+
+nomes_proprios_protegidos:
+  - "Sai Weng"
+  - "Han Xin"
+  - "Mestre Li"
+  - "General Wen"
+  - "General Zhao"
+  - "Liu Bang"
+  - "Ling"
+  - "Chen"
+  - "Zhang"
+  - "Chao"
+
+glossario_protegido:
+  - "塞翁失馬"
+  - "揠苗助長"
+  - "烈火雄心"
+  - "誠信至上"
+  - "虛心竹有低頭葉"
+  - "眾志成城"
+  - "Velho da Fronteira"
+  - "bambu"
+  - "provérbio"

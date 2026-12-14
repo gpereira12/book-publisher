@@ -27,6 +27,7 @@ from rules.point_of_view import audit_point_of_view
 from rules.structure import analyze_structure
 from rules.style_dreyer import find_crutch_words, find_repeated_words
 from rules.style_sheet import check_style_sheet_violations, load_style_sheet
+from rules.text_diff_guard import evaluate_text_diff_guard
 from rules.typography import sanitize_typography
 
 
@@ -343,6 +344,9 @@ def generate_review_report(
     ai_patterns: Dict[str, Any],
     findings: List[Finding],
     verdict_text: str,
+    pov_findings: Optional[List[Finding]] = None,
+    grammar_fixes_count: Optional[int] = None,
+    typography_fixes_count: Optional[int] = None,
 ) -> str:
     summary = summarize_findings(findings)
     assessment = ai_patterns.get("assessment", {})
@@ -501,6 +505,28 @@ def generate_review_report(
             )
     else:
         structure_lines.append("✅ Todos os requisitos estruturais configurados foram atendidos.")
+
+    pov_list = pov_findings if pov_findings is not None else [f for f in findings if f.category == "ponto_de_vista"]
+    pov_lines = [
+        "",
+        "---",
+        "## 6. Ponto de vista e voz narrativa",
+        f"- **Total de achados:** `{len(pov_list)}`",
+    ]
+    if pov_list:
+        pov_lines.extend([
+            "",
+            "| Linha | Seção | Regra | Gravidade | Trecho |",
+            "|---:|---|---|---|---|",
+        ])
+        for pf in pov_list[:50]:
+            excerpt = textwrap.shorten(pf.excerpt.replace("|", "\\|"), width=90, placeholder="…")
+            pov_lines.append(
+                f"| {pf.line} | {pf.chapter or '—'} | `{pf.rule}` | {pf.severity} | {excerpt} |"
+            )
+    else:
+        pov_lines.append("✅ Nenhuma quebra de ponto de vista identificada.")
+
     lines = [
         f"# Relatório de Revisão Editorial: {book_id}",
         "",
@@ -515,6 +541,7 @@ def generate_review_report(
         *coherence_lines,
         *factuality_lines,
         *structure_lines,
+        *pov_lines,
         "",
         "---",
         "## 7. Legibilidade (linha de base; validação final adiada)",
@@ -652,16 +679,30 @@ def create_comparison_report(original: Path, revised: Path) -> str:
 
 def trigger_layout_diagramming(book_id: str) -> None:
     print(f"\n🚀 [--auto-approve] Disparando Layout para '{book_id}'...")
-    config = load_style_sheet(Path("inputs") / book_id / "book_config.yaml")
+    repo_root = Path(__file__).resolve().parents[1]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    try:
+        from shared.book_config import load_book_config
+
+        cfg = load_book_config(Path("inputs") / book_id)
+        fmt, theme, author, title = cfg.layout.format, cfg.layout.theme, cfg.autor, cfg.titulo
+    except Exception:
+        config = load_style_sheet(Path("inputs") / book_id / "book_config.yaml")
+        fmt = config.get("formato", "A5")
+        theme = config.get("tema", "Creme")
+        author = config.get("autor", "Autor")
+        title = config.get("titulo", book_id)
+
     cmd = [
         sys.executable,
         "3-layout/main.py",
         "--book-dir", book_id,
-        "--format", config.get("formato", "A5"),
-        "--theme", config.get("tema", "Creme"),
-        "--author", config.get("autor", "Autor"),
-        "--title", config.get("titulo", book_id),
-        "--cover", "none",
+        "--format", fmt,
+        "--theme", theme,
+        "--author", author,
+        "--title", title,
+        "--cover", "",
         "--targets", "pdf_print,pdf_digital,epub",
     ]
     subprocess.run(cmd, check=True)
@@ -678,10 +719,106 @@ def parse_args() -> argparse.Namespace:
     parser.set_defaults(mode="audit")
     parser.add_argument("--source", choices=("auto", "original", "revised"), default="auto", help="Fonte da auditoria; auto prefere o revisado existente")
     parser.add_argument("--auto-approve", action="store_true", help="Dispara o Layout após --apply-safe-fixes")
+    parser.add_argument("--force", action="store_true", help="Permite --auto-approve mesmo se verdict for revisao_necessaria")
+    parser.add_argument("--diff-guard", action="store_true", help="Valida integridade word-level (termos protegidos, citações e drift <= 15%%)")
+    parser.add_argument("--strict", action="store_true", help="Bloqueia com exit code 2 quando o diff-guard detectar violações")
+    parser.add_argument("--allow-structural-rewrite", action="store_true", help="Autoriza drift lexical > 15%% no diff-guard")
     args = parser.parse_args()
     if args.auto_approve and args.mode != "apply-safe-fixes":
         parser.error("--auto-approve exige --apply-safe-fixes para impedir o uso de uma revisão desatualizada")
     return args
+
+
+def _run_editorial_audit(raw_content: str, book_config: Dict[str, Any], style_sheet: Dict[str, Any], book_dir: Path):
+    style_warnings = check_style_sheet_violations(raw_content, style_sheet)
+    grammar = analyze_grammar(raw_content, book_config)
+    cohesion = analyze_cohesion(raw_content, book_config)
+    coherence = analyze_coherence(raw_content, book_config)
+    factuality = analyze_factuality(raw_content, book_config)
+    structure = analyze_structure(raw_content, book_config, book_dir)
+    pov_findings = audit_point_of_view(raw_content, book_config)
+    readability = analyze_readability(raw_content, book_config)
+    crutch_words = find_crutch_words(raw_content)
+    repeated_words = find_repeated_words(raw_content)
+    ai_patterns = analyze_ai_patterns(raw_content)
+    typography_preview, _ = sanitize_typography(raw_content)
+    sanitized_content, post_grammar_typography_count = sanitize_typography(grammar["corrected_text"])
+    grammar_fixes_count = grammar["auto_fixable_count"]
+    typography_fixes_count = post_grammar_typography_count
+    corrections_count = grammar_fixes_count + typography_fixes_count
+    findings = build_findings(
+        raw_content,
+        style_warnings,
+        crutch_words,
+        ai_patterns,
+        typography_preview,
+        readability,
+        grammar,
+        cohesion,
+        coherence,
+        factuality,
+        structure,
+        pov_findings=pov_findings,
+    )
+    return {
+        "style_warnings": style_warnings,
+        "grammar": grammar,
+        "cohesion": cohesion,
+        "coherence": coherence,
+        "factuality": factuality,
+        "structure": structure,
+        "pov_findings": pov_findings,
+        "readability": readability,
+        "crutch_words": crutch_words,
+        "repeated_words": repeated_words,
+        "ai_patterns": ai_patterns,
+        "sanitized_content": sanitized_content,
+        "grammar_fixes_count": grammar_fixes_count,
+        "typography_fixes_count": typography_fixes_count,
+        "corrections_count": corrections_count,
+        "findings": findings,
+    }
+
+
+def _sync_shared_index_and_continuity(book_dir: Path, findings: List[Finding], raw_content: str) -> None:
+    repo_root = Path(__file__).resolve().parents[1]
+    if str(repo_root) not in sys.path:
+        sys.path.insert(0, str(repo_root))
+    try:
+        from shared.continuity_auditor import audit_book_continuity
+        from shared.db_engine import database_path
+        from shared.knowledge_sync import sync_knowledge_yaml
+        from shared.sync_engine import sync_book
+
+        sync_book(book_dir)
+        for kname in ("knowledge.yaml", "dossie.yaml"):
+            kpath = book_dir / kname
+            if kpath.exists():
+                try:
+                    sync_knowledge_yaml(book_dir, kpath)
+                except Exception:
+                    pass
+                break
+        db = database_path(book_dir)
+        if db.exists():
+            cont_issues = audit_book_continuity(db)
+            for issue in cont_issues:
+                findings.append(
+                    make_finding(
+                        text=raw_content,
+                        rule="continuidade.shared_auditor",
+                        category="coerencia",
+                        severity="atencao",
+                        confidence=0.8,
+                        excerpt=str(getattr(issue, "summary", issue)),
+                        explanation=str(getattr(issue, "detail", "Conflito detectado pelo auditor shared/")),
+                        suggestion="Verificar dossiê/knowledge.yaml e cenas conflitantes.",
+                        line=1,
+                    )
+                )
+    except Exception:
+        # Integração shared/ não deve bloquear revisão de livros sem estrutura compatível
+        pass
 
 
 def main() -> None:
@@ -698,6 +835,21 @@ def main() -> None:
         comparison_file = report_dir / "comparacao_original_revisado.md"
         comparison_file.write_text(create_comparison_report(original, revised), encoding="utf-8")
         print(f"📊 [Edit] Comparação gerada em: {comparison_file}")
+        if args.diff_guard:
+            style_sheet = load_style_sheet(book_dir / "style_sheet.yaml")
+            diff_report = evaluate_text_diff_guard(
+                original.read_text(encoding="utf-8"),
+                revised.read_text(encoding="utf-8"),
+                style_sheet=style_sheet,
+                allow_structural_rewrite=args.allow_structural_rewrite,
+            )
+            if not diff_report.passed:
+                for issue in diff_report.issues:
+                    print(f"❌ [DiffGuard] [{issue.code}] {issue.message}", file=sys.stderr)
+                if args.strict:
+                    raise SystemExit(2)
+            else:
+                print(f"🛡️ [DiffGuard] OK (drift={diff_report.lexical_drift_ratio:.2%})")
         return
 
     try:
@@ -709,48 +861,59 @@ def main() -> None:
     raw_content = source_file.read_text(encoding="utf-8")
     style_sheet = load_style_sheet(book_dir / "style_sheet.yaml")
     book_config = load_style_sheet(book_dir / "book_config.yaml")
-    style_warnings = check_style_sheet_violations(raw_content, style_sheet)
-    grammar = analyze_grammar(raw_content, book_config)
-    cohesion = analyze_cohesion(raw_content, book_config)
-    coherence = analyze_coherence(raw_content, book_config)
-    factuality = analyze_factuality(raw_content, book_config)
-    structure = analyze_structure(raw_content, book_config, book_dir)
-    pov_findings = audit_point_of_view(raw_content, book_config)
-    readability = analyze_readability(raw_content, book_config)
-    crutch_words = find_crutch_words(raw_content)
-    repeated_words = find_repeated_words(raw_content)
-    ai_patterns = analyze_ai_patterns(raw_content)
-    typography_preview, _ = sanitize_typography(raw_content)
-    sanitized_content, post_grammar_typography_count = sanitize_typography(grammar["corrected_text"])
-    corrections_count = grammar["auto_fixable_count"] + post_grammar_typography_count
-    findings = build_findings(
-        raw_content,
-        style_warnings,
-        crutch_words,
-        ai_patterns,
-        typography_preview,
-        readability,
-        grammar,
-        cohesion,
-        coherence,
-        factuality,
-        structure,
-        pov_findings=pov_findings,
-    )
-    verdict_code, verdict_text = derive_verdict(findings)
+
+    audit = _run_editorial_audit(raw_content, book_config, style_sheet, book_dir)
+    corrections_count = audit["corrections_count"]
+    grammar_fixes_count = audit["grammar_fixes_count"]
+    typography_fixes_count = audit["typography_fixes_count"]
+
+    if args.diff_guard:
+        diff_report = evaluate_text_diff_guard(
+            raw_content,
+            audit["sanitized_content"],
+            style_sheet=style_sheet,
+            allow_structural_rewrite=args.allow_structural_rewrite,
+        )
+        if not diff_report.passed:
+            for issue in diff_report.issues:
+                print(f"❌ [DiffGuard] [{issue.code}] {issue.message}", file=sys.stderr)
+                audit["findings"].append(
+                    make_finding(
+                        text=raw_content,
+                        rule=f"diff_guard.{issue.code.lower()}",
+                        category="integridade_textual",
+                        severity="bloqueador",
+                        confidence=1.0,
+                        excerpt=str(issue.details.get("term") or issue.details.get("original_quote") or issue.code)[:120],
+                        explanation=issue.message,
+                        suggestion="Preservar termos protegidos e citações ou usar --allow-structural-rewrite quando intencional.",
+                    )
+                )
+            if args.strict:
+                raise SystemExit(2)
+        else:
+            print(f"🛡️ [DiffGuard] OK (drift={diff_report.lexical_drift_ratio:.2%})")
 
     if args.mode == "apply-safe-fixes":
         target = book_dir / "texto_revisado.md"
         if corrections_count or not target.exists():
-            target, backup = write_active_revision(book_dir, sanitized_content)
+            target, backup = write_active_revision(book_dir, audit["sanitized_content"])
             print(f"✨ [Edit] Revisão ativa salva em: {target}")
             if backup:
                 print(f"🛡️ [Edit] Versão anterior preservada em: {backup}")
+            # Reaudita o texto salvo para o relatório e o veredito refletirem o estado pós-correção
+            raw_content = target.read_text(encoding="utf-8")
+            source_file = target
+            audit = _run_editorial_audit(raw_content, book_config, style_sheet, book_dir)
         else:
             print("✅ [Edit] Nenhuma correção segura pendente; manuscrito ativo preservado.")
     elif args.mode == "create-revision":
-        revision_file = write_versioned_revision(book_dir, sanitized_content)
+        revision_file = write_versioned_revision(book_dir, audit["sanitized_content"])
         print(f"✨ [Edit] Nova versão criada em: {revision_file}")
+
+    findings = audit["findings"]
+    _sync_shared_index_and_continuity(book_dir, findings, raw_content)
+    verdict_code, verdict_text = derive_verdict(findings)
 
     generated_at = utc_now().isoformat()
     report_file = report_dir / "relatorio_revisao.md"
@@ -759,19 +922,22 @@ def main() -> None:
         book_id=args.book_dir,
         mode=args.mode,
         source_file=source_file,
-        grammar=grammar,
-        cohesion=cohesion,
-        coherence=coherence,
-        factuality=factuality,
-        structure=structure,
-        readability=readability,
-        crutch_words=crutch_words,
-        repeated_words=repeated_words,
+        grammar=audit["grammar"],
+        cohesion=audit["cohesion"],
+        coherence=audit["coherence"],
+        factuality=audit["factuality"],
+        structure=audit["structure"],
+        readability=audit["readability"],
+        crutch_words=audit["crutch_words"],
+        repeated_words=audit["repeated_words"],
         corrections_count=corrections_count,
-        style_warnings=style_warnings,
-        ai_patterns=ai_patterns,
+        style_warnings=audit["style_warnings"],
+        ai_patterns=audit["ai_patterns"],
         findings=findings,
         verdict_text=verdict_text,
+        pov_findings=audit["pov_findings"],
+        grammar_fixes_count=grammar_fixes_count,
+        typography_fixes_count=typography_fixes_count,
     ), encoding="utf-8")
     findings_payload = {
         "schema_version": SCHEMA_VERSION,
@@ -781,15 +947,24 @@ def main() -> None:
         "source_file": str(source_file),
         "source_sha256": sha256(raw_content.encode("utf-8")).hexdigest(),
         "verdict": verdict_code,
+        "fixes_applied": {
+            "grammar": grammar_fixes_count,
+            "typography": typography_fixes_count,
+            "total": corrections_count,
+        },
         "summary": summarize_findings(findings),
         "metrics": {
-            "grammar": {key: value for key, value in grammar.items() if key != "corrected_text"},
-            "cohesion": cohesion,
-            "coherence": coherence,
-            "factuality": factuality,
-            "structure": structure,
-            "readability": readability,
-            "formulaic_prose": ai_patterns.get("assessment", {}),
+            "grammar": {key: value for key, value in audit["grammar"].items() if key != "corrected_text"},
+            "cohesion": audit["cohesion"],
+            "coherence": audit["coherence"],
+            "factuality": audit["factuality"],
+            "structure": audit["structure"],
+            "point_of_view": {
+                "total_issues": len(audit["pov_findings"]),
+                "issues": [f.to_dict() for f in audit["pov_findings"]],
+            },
+            "readability": audit["readability"],
+            "formulaic_prose": audit["ai_patterns"].get("assessment", {}),
         },
         "findings": [finding.to_dict() for finding in findings],
     }
@@ -798,6 +973,11 @@ def main() -> None:
     print(f"🧩 [Edit] Achados estruturados em: {findings_file}")
 
     if args.auto_approve:
+        if verdict_code == "revisao_necessaria" and not args.force:
+            raise SystemExit(
+                "❌ [--auto-approve] Bloqueado: veredito é 'revisao_necessaria'. "
+                "Corrija os bloqueios ou use --force explicitamente."
+            )
         trigger_layout_diagramming(args.book_dir)
 
 
