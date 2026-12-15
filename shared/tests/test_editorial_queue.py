@@ -496,6 +496,26 @@ class EditorialQueueTests(unittest.TestCase):
             queued = list_agent_jobs(status="queued", db_path=db_path)
             self.assertTrue(any(j["stage_key"] == "4_layout" and j["book_id"] == r1["book_id"] for j in queued))
 
+    def test_supersede_older_queued_jobs_prevents_duplicates(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            db_path = Path(tmp) / "queue.db"
+            self._seed_queue_books(db_path)
+            with connect_db(db_path) as conn:
+                b101 = conn.execute("SELECT id FROM books WHERE notion_code = '101'").fetchone()["id"]
+                conn.execute(
+                    """
+                    INSERT INTO agent_jobs (
+                        book_id, stage_key, agent_role, status, priority_score, created_at, updated_at
+                    ) VALUES (?, '1_draft', 'book-draft', 'queued', 90.0, '2026-01-01', '2026-01-01')
+                    """,
+                    (b101,),
+                )
+            enqueue_eligible_jobs(db_path=db_path)
+            queued = list_agent_jobs(status="queued", db_path=db_path)
+            b101_jobs = [j for j in queued if j["notion_code"] == "101"]
+            self.assertEqual(len(b101_jobs), 1)
+            self.assertEqual(b101_jobs[0]["stage_key"], "2_edit")
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -794,6 +794,7 @@ def enqueue_eligible_jobs(
             )
             if next_stage is None:
                 continue
+            supersede_older_queued_jobs(conn, int(book["id"]), next_stage, now=now)
             inserted = _insert_queued_job(conn, book, next_stage, now)
             if inserted is not None:
                 enqueued_jobs.append(inserted)
@@ -808,6 +809,37 @@ def enqueue_eligible_jobs(
         "total_queued": total_queued,
         "jobs": enqueued_jobs,
     }
+
+
+def supersede_older_queued_jobs(
+    conn: sqlite3.Connection,
+    book_id: int,
+    current_stage_key: str,
+    *,
+    now: str | None = None,
+) -> int:
+    """Cancel queued jobs from earlier stages of the same book so a book never shows duplicate open jobs."""
+    if current_stage_key not in STAGE_KEYS:
+        return 0
+    current_idx = STAGE_KEYS.index(current_stage_key)
+    earlier_stages = STAGE_KEYS[:current_idx]
+    if not earlier_stages:
+        return 0
+    placeholders = ",".join("?" for _ in earlier_stages)
+    ts = now or utc_now_iso()
+    cur = conn.execute(
+        f"""
+        UPDATE agent_jobs
+        SET status = 'cancelled',
+            summary = COALESCE(summary, '') || CASE WHEN COALESCE(summary, '') = '' THEN '' ELSE ' ' END || ?,
+            updated_at = ?
+        WHERE book_id = ?
+          AND stage_key IN ({placeholders})
+          AND status = 'queued'
+        """,
+        (f"[superseded by {current_stage_key}]", ts, book_id, *earlier_stages),
+    )
+    return int(cur.rowcount)
 
 
 def list_agent_jobs(
