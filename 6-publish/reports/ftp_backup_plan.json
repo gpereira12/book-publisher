@@ -1,0 +1,1011 @@
+{
+  "livros_root": "/Users/gabrielpereira/Documents/Editora/LIVROS",
+  "selo_folders": [
+    "CIA DE JESUS",
+    "COALA",
+    "ELDORIA",
+    "ILIOS",
+    "TERCEIROS"
+  ],
+  "summary_by_selo": {
+    "CIA DE JESUS": 13,
+    "COALA": 31,
+    "ELDORIA": 2,
+    "ILIOS": 7,
+    "TERCEIROS": 5
+  },
+  "total_pairs": 58,
+  "total_unpaired": 70,
+  "pairs": [
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/10. MANUAL DE CONFISSAO/FINAL",
+      "isbn": "9786580303045",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/10. MANUAL DE CONFISSAO/FINAL/9786580303045_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/10. MANUAL DE CONFISSAO/FINAL/9786580303045_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303045/9786580303045_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303045/9786580303045_capa.pdf",
+      "miolo_size_bytes": 19479802,
+      "capa_size_bytes": 1849497
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/11. JEJUM E MORTIFICAÇÃO/_IMPRESSAO",
+      "isbn": "9786580303052",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/11. JEJUM E MORTIFICAÇÃO/_IMPRESSAO/9786580303052_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/11. JEJUM E MORTIFICAÇÃO/_IMPRESSAO/9786580303052_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303052/9786580303052_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303052/9786580303052_capa.pdf",
+      "miolo_size_bytes": 2258308,
+      "capa_size_bytes": 2255045
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/14. MANUAL DAS 8 REGRAS DE FÉ",
+      "isbn": "9786580303090",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/14. MANUAL DAS 8 REGRAS DE FÉ/9786580303090_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/14. MANUAL DAS 8 REGRAS DE FÉ/9786580303090_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303090/9786580303090_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303090/9786580303090_capa.pdf",
+      "miolo_size_bytes": 4335231,
+      "capa_size_bytes": 2750572
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/17. A PRÁTICA DA ORAÇÃO/_IMPRESSAO",
+      "isbn": "9786580303106",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/17. A PRÁTICA DA ORAÇÃO/_IMPRESSAO/9786580303106_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/17. A PRÁTICA DA ORAÇÃO/_IMPRESSAO/9786580303106_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303106/9786580303106_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303106/9786580303106_capa.pdf",
+      "miolo_size_bytes": 6757111,
+      "capa_size_bytes": 3722748
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/23. LADAINHA MARIA/_IMPRESSAO",
+      "isbn": "9786580303168",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/23. LADAINHA MARIA/_IMPRESSAO/9786580303168_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/23. LADAINHA MARIA/_IMPRESSAO/9786580303168_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303168/9786580303168_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303168/9786580303168_capa.pdf",
+      "miolo_size_bytes": 6886684,
+      "capa_size_bytes": 1983661
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/26. VERDADEIRA DEVOCAO/_IMPRESSAO",
+      "isbn": "9786580303175",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/26. VERDADEIRA DEVOCAO/_IMPRESSAO/9786580303175_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/26. VERDADEIRA DEVOCAO/_IMPRESSAO/9786580303175_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303175/9786580303175_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303175/9786580303175_capa.pdf",
+      "miolo_size_bytes": 1559382,
+      "capa_size_bytes": 2272384
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/27. LADAINHA JESUS/_IMPRESSAO",
+      "isbn": "9786580303236",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/27. LADAINHA JESUS/_IMPRESSAO/9786580303236_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/27. LADAINHA JESUS/_IMPRESSAO/9786580303236_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303236/9786580303236_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303236/9786580303236_capa.pdf",
+      "miolo_size_bytes": 7083004,
+      "capa_size_bytes": 1687239
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/28. MILAGRES EUCARISTICO/_IMPRESSAO",
+      "isbn": "9786580303205",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/28. MILAGRES EUCARISTICO/_IMPRESSAO/9786580303205_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/28. MILAGRES EUCARISTICO/_IMPRESSAO/9786580303205_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303205/9786580303205_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303205/9786580303205_capa.pdf",
+      "miolo_size_bytes": 11751148,
+      "capa_size_bytes": 2902193
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/29. CORPO MISTICO/_IMPRESSAO",
+      "isbn": "9786580303229",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/29. CORPO MISTICO/_IMPRESSAO/9786580303229_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/29. CORPO MISTICO/_IMPRESSAO/9786580303229_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303229/9786580303229_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303229/9786580303229_capa.pdf",
+      "miolo_size_bytes": 12015534,
+      "capa_size_bytes": 3294526
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/30. EFEITOS DA EUCARISTIA/_IMPRESSAO",
+      "isbn": "9786580303212",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/30. EFEITOS DA EUCARISTIA/_IMPRESSAO/9786580303212_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/30. EFEITOS DA EUCARISTIA/_IMPRESSAO/9786580303212_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303212/9786580303212_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303212/9786580303212_capa.pdf",
+      "miolo_size_bytes": 9048840,
+      "capa_size_bytes": 3485872
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/31. MEDITACOES EUCARISTICAS/_IMPRESSAO",
+      "isbn": "9786580303243",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/31. MEDITACOES EUCARISTICAS/_IMPRESSAO/9786580303243_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/31. MEDITACOES EUCARISTICAS/_IMPRESSAO/9786580303243_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303243/9786580303243_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303243/9786580303243_capa.pdf",
+      "miolo_size_bytes": 24525119,
+      "capa_size_bytes": 2169927
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/4. SANTA MISSA ILUSTRADA/_IMPRESSAO",
+      "isbn": "9786599864681",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/4. SANTA MISSA ILUSTRADA/_IMPRESSAO/9786599864681_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/4. SANTA MISSA ILUSTRADA/_IMPRESSAO/9786599864681_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786599864681/9786599864681_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786599864681/9786599864681_capa.pdf",
+      "miolo_size_bytes": 263288637,
+      "capa_size_bytes": 4348559
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/5. DOM BOSCO/_IMPRESSAO",
+      "isbn": "9786599037849",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/5. DOM BOSCO/_IMPRESSAO/9786599037849_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/5. DOM BOSCO/_IMPRESSAO/9786599037849_cover.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786599037849/9786599037849_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786599037849/9786599037849_capa.pdf",
+      "miolo_size_bytes": 17014616,
+      "capa_size_bytes": 3345929
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO",
+      "isbn": "9786598353735",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/9786598353735_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/9786598353735_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353735/9786598353735_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353735/9786598353735_capa.pdf",
+      "miolo_size_bytes": 13047337,
+      "capa_size_bytes": 2752038
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/bookwire",
+      "isbn": "9786598353735",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/bookwire/9786598353735_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/bookwire/9786598353735_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353735/9786598353735_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353735/9786598353735_capa.pdf",
+      "miolo_size_bytes": 13310974,
+      "capa_size_bytes": 2752064
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO",
+      "isbn": "9786598353728",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/9786598353728_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/9786598353728_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353728/9786598353728_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353728/9786598353728_capa.pdf",
+      "miolo_size_bytes": 8146777,
+      "capa_size_bytes": 1058325
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/bookwire",
+      "isbn": "9786598353728",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/bookwire/9786598353728_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/bookwire/9786598353728_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353728/9786598353728_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353728/9786598353728_capa.pdf",
+      "miolo_size_bytes": 8178229,
+      "capa_size_bytes": 1058358
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO",
+      "isbn": "9786598353704",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/9786598353704_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/9786598353704_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353704/9786598353704_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353704/9786598353704_capa.pdf",
+      "miolo_size_bytes": 12727118,
+      "capa_size_bytes": 1698844
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/bookwire",
+      "isbn": "9786598353704",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/bookwire/9786598353704_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/bookwire/9786598353704_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353704/9786598353704_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353704/9786598353704_capa.pdf",
+      "miolo_size_bytes": 12727913,
+      "capa_size_bytes": 1698907
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO",
+      "isbn": "9786598353711",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/9786598353711_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/9786598353711_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353711/9786598353711_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353711/9786598353711_capa.pdf",
+      "miolo_size_bytes": 14068884,
+      "capa_size_bytes": 1034151
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/bookwire",
+      "isbn": "9786598353711",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/bookwire/9786598353711_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/bookwire/9786598353711_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353711/9786598353711_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353711/9786598353711_capa.pdf",
+      "miolo_size_bytes": 14141453,
+      "capa_size_bytes": 1034195
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO",
+      "isbn": "9786598353742",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/9786598353742_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/9786598353742_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353742/9786598353742_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353742/9786598353742_capa.pdf",
+      "miolo_size_bytes": 10711336,
+      "capa_size_bytes": 1031151
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/bookwire",
+      "isbn": "9786598353742",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/bookwire/9786598353742_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/bookwire/9786598353742_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353742/9786598353742_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353742/9786598353742_capa.pdf",
+      "miolo_size_bytes": 10997897,
+      "capa_size_bytes": 1031225
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO",
+      "isbn": "9786598353773",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/9786598353773_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/9786598353773_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353773/9786598353773_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353773/9786598353773_capa.pdf",
+      "miolo_size_bytes": 13290304,
+      "capa_size_bytes": 2623783
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/bookwire",
+      "isbn": "9786598353773",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/bookwire/9786598353773_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/bookwire/9786598353773_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353773/9786598353773_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353773/9786598353773_capa.pdf",
+      "miolo_size_bytes": 13574545,
+      "capa_size_bytes": 2623886
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/07. GUERREIROS/_IMPRESSAO/bookwire",
+      "isbn": "9786598353759",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/07. GUERREIROS/_IMPRESSAO/bookwire/9786598353759_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/07. GUERREIROS/_IMPRESSAO/bookwire/9786598353759_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353759/9786598353759_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353759/9786598353759_capa.pdf",
+      "miolo_size_bytes": 7510764,
+      "capa_size_bytes": 2597541
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO",
+      "isbn": "9786598353766",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/9786598353766_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/9786598353766_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353766/9786598353766_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353766/9786598353766_capa.pdf",
+      "miolo_size_bytes": 9199201,
+      "capa_size_bytes": 2022473
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/bookwire",
+      "isbn": "9786598353766",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/bookwire/9786598353766_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/bookwire/9786598353766_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353766/9786598353766_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353766/9786598353766_capa.pdf",
+      "miolo_size_bytes": 9617773,
+      "capa_size_bytes": 2022560
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO",
+      "isbn": "9786598353797",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/9786598353797_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/9786598353797_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353797/9786598353797_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353797/9786598353797_capa.pdf",
+      "miolo_size_bytes": 13431818,
+      "capa_size_bytes": 1335128
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/bookwire",
+      "isbn": "9786598353797",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/bookwire/9786598353797_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/bookwire/9786598353797_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786598353797/9786598353797_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786598353797/9786598353797_capa.pdf",
+      "miolo_size_bytes": 13459756,
+      "capa_size_bytes": 1335180
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO",
+      "isbn": "9786583247001",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/9786583247001_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/9786583247001_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247001/9786583247001_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247001/9786583247001_capa.pdf",
+      "miolo_size_bytes": 8662471,
+      "capa_size_bytes": 1012000
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/bookwire",
+      "isbn": "9786583247001",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/bookwire/9786583247001_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/bookwire/9786583247001_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247001/9786583247001_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247001/9786583247001_capa.pdf",
+      "miolo_size_bytes": 8673834,
+      "capa_size_bytes": 1012036
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO",
+      "isbn": "9786583247018",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/9786583247018_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/9786583247018_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247018/9786583247018_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247018/9786583247018_capa.pdf",
+      "miolo_size_bytes": 6604588,
+      "capa_size_bytes": 1550045
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/bookwire",
+      "isbn": "9786583247018",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/bookwire/9786583247018_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/bookwire/9786583247018_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247018/9786583247018_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247018/9786583247018_capa.pdf",
+      "miolo_size_bytes": 6605385,
+      "capa_size_bytes": 1550143
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO",
+      "isbn": "9786583247025",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/9786583247025_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/9786583247025_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247025/9786583247025_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247025/9786583247025_capa.pdf",
+      "miolo_size_bytes": 12129550,
+      "capa_size_bytes": 936704
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/bookwire",
+      "isbn": "9786583247025",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/bookwire/9786583247025_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/bookwire/9786583247025_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247025/9786583247025_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247025/9786583247025_capa.pdf",
+      "miolo_size_bytes": 12132979,
+      "capa_size_bytes": 937710
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO",
+      "isbn": "9786583247032",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/9786583247032_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/9786583247032_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247032/9786583247032_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247032/9786583247032_capa.pdf",
+      "miolo_size_bytes": 6164530,
+      "capa_size_bytes": 2137803
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/bookwire",
+      "isbn": "9786583247032",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/bookwire/9786583247032_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/bookwire/9786583247032_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247032/9786583247032_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247032/9786583247032_capa.pdf",
+      "miolo_size_bytes": 6166428,
+      "capa_size_bytes": 2138239
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/14. INSTRUMENTOS MUSICAIS/_IMPRESSAO",
+      "isbn": "9786583247049",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/14. INSTRUMENTOS MUSICAIS/_IMPRESSAO/9786583247049_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/14. INSTRUMENTOS MUSICAIS/_IMPRESSAO/9786583247049_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247049/9786583247049_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247049/9786583247049_capa.pdf",
+      "miolo_size_bytes": 4037347,
+      "capa_size_bytes": 2834025
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/15. MATERIAIS ESCOLARES/_IMPRESSAO",
+      "isbn": "9786583247087",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/15. MATERIAIS ESCOLARES/_IMPRESSAO/9786583247087_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/15. MATERIAIS ESCOLARES/_IMPRESSAO/9786583247087_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247087/9786583247087_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247087/9786583247087_capa.pdf",
+      "miolo_size_bytes": 2664639,
+      "capa_size_bytes": 1623706
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/16. NUMEROS/_IMPRESSAO",
+      "isbn": "9786583247056",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/16. NUMEROS/_IMPRESSAO/9786583247056_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/16. NUMEROS/_IMPRESSAO/9786583247056_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247056/9786583247056_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247056/9786583247056_capa.pdf",
+      "miolo_size_bytes": 4137339,
+      "capa_size_bytes": 1308024
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/17. SAVANA/_IMPRESSAO",
+      "isbn": "9786583247063",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/17. SAVANA/_IMPRESSAO/9786583247063_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/17. SAVANA/_IMPRESSAO/9786583247063_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247063/9786583247063_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247063/9786583247063_capa.pdf",
+      "miolo_size_bytes": 4059190,
+      "capa_size_bytes": 1877885
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/19. EMOÇOES/_IMPRESSAO",
+      "isbn": "9786583247100",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/19. EMOÇOES/_IMPRESSAO/9786583247100_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/19. EMOÇOES/_IMPRESSAO/9786583247100_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247100/9786583247100_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247100/9786583247100_capa.pdf",
+      "miolo_size_bytes": 3582661,
+      "capa_size_bytes": 2134520
+    },
+    {
+      "selo": "COALA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/20. CORPOS CELESTES/_IMPRESSAO",
+      "isbn": "9786583247094",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/20. CORPOS CELESTES/_IMPRESSAO/9786583247094_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/20. CORPOS CELESTES/_IMPRESSAO/9786583247094_cover.pdf",
+      "miolo_ftp_path": "/COALA/9786583247094/9786583247094_miolo.pdf",
+      "capa_ftp_path": "/COALA/9786583247094/9786583247094_capa.pdf",
+      "miolo_size_bytes": 5079711,
+      "capa_size_bytes": 2892516
+    },
+    {
+      "selo": "ELDORIA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ELDORIA/01. SAMIRA/_IMPRESSAO",
+      "isbn": "9786598810603",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ELDORIA/01. SAMIRA/_IMPRESSAO/9786598810603_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ELDORIA/01. SAMIRA/_IMPRESSAO/9786598810603_cover.pdf",
+      "miolo_ftp_path": "/ELDORIA/9786598810603/9786598810603_miolo.pdf",
+      "capa_ftp_path": "/ELDORIA/9786598810603/9786598810603_capa.pdf",
+      "miolo_size_bytes": 4854529,
+      "capa_size_bytes": 1991562
+    },
+    {
+      "selo": "ELDORIA",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ELDORIA/02. ECCO/_IMPRESSAO",
+      "isbn": "9786598810610",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ELDORIA/02. ECCO/_IMPRESSAO/9786598810610 _bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ELDORIA/02. ECCO/_IMPRESSAO/9786598810610 _cover.pdf",
+      "miolo_ftp_path": "/ELDORIA/9786598810610/9786598810610_miolo.pdf",
+      "capa_ftp_path": "/ELDORIA/9786598810610/9786598810610_capa.pdf",
+      "miolo_size_bytes": 2780905,
+      "capa_size_bytes": 1996052
+    },
+    {
+      "selo": "ILIOS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/01. CAMADAS",
+      "isbn": "9786599783401",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/01. CAMADAS/9786599783401_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/01. CAMADAS/9786599783401_cover.pdf",
+      "miolo_ftp_path": "/ILIOS/9786599783401/9786599783401_miolo.pdf",
+      "capa_ftp_path": "/ILIOS/9786599783401/9786599783401_capa.pdf",
+      "miolo_size_bytes": 551579,
+      "capa_size_bytes": 2233584
+    },
+    {
+      "selo": "ILIOS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/02. TEMPERAMENTOS",
+      "isbn": "9786599783418",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/02. TEMPERAMENTOS/9786599783418_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/02. TEMPERAMENTOS/9786599783418_cover.pdf",
+      "miolo_ftp_path": "/ILIOS/9786599783418/9786599783418_miolo.pdf",
+      "capa_ftp_path": "/ILIOS/9786599783418/9786599783418_capa.pdf",
+      "miolo_size_bytes": 9116502,
+      "capa_size_bytes": 1347752
+    },
+    {
+      "selo": "ILIOS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/03. EDUCACAO",
+      "isbn": "9786599783432",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/03. EDUCACAO/9786599783432_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/03. EDUCACAO/9786599783432_cover.pdf",
+      "miolo_ftp_path": "/ILIOS/9786599783432/9786599783432_miolo.pdf",
+      "capa_ftp_path": "/ILIOS/9786599783432/9786599783432_capa.pdf",
+      "miolo_size_bytes": 584974,
+      "capa_size_bytes": 3008055
+    },
+    {
+      "selo": "ILIOS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/01. HERCULES/_IMPRESSAO",
+      "isbn": "9786599783456",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/01. HERCULES/_IMPRESSAO/9786599783456_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/01. HERCULES/_IMPRESSAO/9786599783456_cover.pdf",
+      "miolo_ftp_path": "/ILIOS/9786599783456/9786599783456_miolo.pdf",
+      "capa_ftp_path": "/ILIOS/9786599783456/9786599783456_capa.pdf",
+      "miolo_size_bytes": 4389165,
+      "capa_size_bytes": 2076461
+    },
+    {
+      "selo": "ILIOS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/02. MIDAS/_IMPRESSAO",
+      "isbn": "9786599783463",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/02. MIDAS/_IMPRESSAO/9786599783463_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/02. MIDAS/_IMPRESSAO/9786599783463_cover.pdf",
+      "miolo_ftp_path": "/ILIOS/9786599783463/9786599783463_miolo.pdf",
+      "capa_ftp_path": "/ILIOS/9786599783463/9786599783463_capa.pdf",
+      "miolo_size_bytes": 6807416,
+      "capa_size_bytes": 2302540
+    },
+    {
+      "selo": "ILIOS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/03. PANDORA/_IMPRESSAO",
+      "isbn": "9786599783470",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/03. PANDORA/_IMPRESSAO/9786599783470_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/03. PANDORA/_IMPRESSAO/9786599783470_cover.pdf",
+      "miolo_ftp_path": "/ILIOS/9786599783470/9786599783470_miolo.pdf",
+      "capa_ftp_path": "/ILIOS/9786599783470/9786599783470_capa.pdf",
+      "miolo_size_bytes": 6951886,
+      "capa_size_bytes": 1912906
+    },
+    {
+      "selo": "ILIOS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/04. ICARO/_IMPRESSAO",
+      "isbn": "9786599783487",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/04. ICARO/_IMPRESSAO/9786599783487_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/04. ICARO/_IMPRESSAO/9786599783487_cover.pdf",
+      "miolo_ftp_path": "/ILIOS/9786599783487/9786599783487_miolo.pdf",
+      "capa_ftp_path": "/ILIOS/9786599783487/9786599783487_capa.pdf",
+      "miolo_size_bytes": 4699498,
+      "capa_size_bytes": 1913138
+    },
+    {
+      "selo": "TERCEIROS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/A Historia de Mateus/_IMPRESSAO",
+      "isbn": "9786599037894",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/A Historia de Mateus/_IMPRESSAO/9786599037894_miolo.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/A Historia de Mateus/_IMPRESSAO/9786599037894_capa.pdf",
+      "miolo_ftp_path": "/TERCEIROS/9786599037894/9786599037894_miolo.pdf",
+      "capa_ftp_path": "/TERCEIROS/9786599037894/9786599037894_capa.pdf",
+      "miolo_size_bytes": 59642836,
+      "capa_size_bytes": 25562656
+    },
+    {
+      "selo": "TERCEIROS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Augusta Alegria/_IMPRESSAO",
+      "isbn": "9786599783449",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Augusta Alegria/_IMPRESSAO/9786599783449_miolo.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Augusta Alegria/_IMPRESSAO/9786599783449_capa.pdf",
+      "miolo_ftp_path": "/TERCEIROS/9786599783449/9786599783449_miolo.pdf",
+      "capa_ftp_path": "/TERCEIROS/9786599783449/9786599783449_capa.pdf",
+      "miolo_size_bytes": 10984148,
+      "capa_size_bytes": 2740763
+    },
+    {
+      "selo": "TERCEIROS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Matias/_IMPRESSAO",
+      "isbn": "9786598531881",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Matias/_IMPRESSAO/9786598531881_miolo.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Matias/_IMPRESSAO/9786598531881_capa.pdf",
+      "miolo_ftp_path": "/TERCEIROS/9786598531881/9786598531881_miolo.pdf",
+      "capa_ftp_path": "/TERCEIROS/9786598531881/9786598531881_capa.pdf",
+      "miolo_size_bytes": 6318090,
+      "capa_size_bytes": 3339457
+    },
+    {
+      "selo": "TERCEIROS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Pai Nosso",
+      "isbn": "9786598531836",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Pai Nosso/9786598531836_bookblock.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Pai Nosso/9786598531836_cover.pdf",
+      "miolo_ftp_path": "/TERCEIROS/9786598531836/9786598531836_miolo.pdf",
+      "capa_ftp_path": "/TERCEIROS/9786598531836/9786598531836_capa.pdf",
+      "miolo_size_bytes": 663658,
+      "capa_size_bytes": 2965019
+    },
+    {
+      "selo": "TERCEIROS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Vivendo na Borda/_IMPRESSAO",
+      "isbn": "9786599783425",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Vivendo na Borda/_IMPRESSAO/9786599783425_miolo.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Vivendo na Borda/_IMPRESSAO/9786599783425_capa.pdf",
+      "miolo_ftp_path": "/TERCEIROS/9786599783425/9786599783425_miolo.pdf",
+      "capa_ftp_path": "/TERCEIROS/9786599783425/9786599783425_capa.pdf",
+      "miolo_size_bytes": 27324415,
+      "capa_size_bytes": 5360650
+    }
+  ],
+  "unpaired": [
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/1. CATECISMO ILUSTRADO/Gravura/CAPA",
+      "reason": "miolo=0, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/1. CATECISMO ILUSTRADO/Gravura/CAPA/CAPA",
+      "reason": "miolo=0, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/1. CATECISMO ILUSTRADO/Texto/_OLD",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/1. CATECISMO ILUSTRADO/_ARQUIVOS",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/1. CATECISMO ILUSTRADO/_IMPRESSAO",
+      "reason": "miolo=4, capa=4"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/12. MANUAL DOS SACRAMENTOS/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/13. MANUAL DOS DONS/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/18. VIA SACRA/_IMPRESSAO",
+      "reason": "miolo=2, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/2. BIBLIA ILUSTRADA/13.8x20.8cm/TEXTO/CAPA",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/2. BIBLIA ILUSTRADA/13.8x20.8cm/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/2. BIBLIA ILUSTRADA/TEXTO/CAPA",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/2. BIBLIA ILUSTRADA/_ARQUIVOS",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/2. BIBLIA ILUSTRADA/_IMPRESSAO",
+      "reason": "miolo=4, capa=4"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/23. LADAINHA MARIA/MIOLO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/26. VERDADEIRA DEVOCAO/MIOLO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/27. LADAINHA JESUS/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/28. MILAGRES EUCARISTICO/MIOLO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/28. MILAGRES EUCARISTICO/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/CAPA/I",
+      "reason": "miolo=0, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/CAPA/II",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/_ARQUIVOS",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/_BACKUP/CAPA/I",
+      "reason": "miolo=0, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/_BACKUP/CAPA/II",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/_BACKUP/MIOLO/II",
+      "reason": "miolo=2, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/_BACKUP/_IMPRESSAO/Vol I",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/_BACKUP/_IMPRESSAO/Vol II",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/3. EXERCICIOS ESPIRITUAIS/_IMPRESSAO",
+      "reason": "miolo=2, capa=3"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/30. EFEITOS DA EUCARISTIA/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/31. MEDITACOES EUCARISTICAS/_MOCKUP",
+      "reason": "miolo=2, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/33. NOVO TESTAMENTO/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/4. SANTA MISSA ILUSTRADA/_ARQUIVOS",
+      "reason": "miolo=0, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/5. DOM BOSCO/15x21cm/_IMPRESSAO",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/5. DOM BOSCO/_ARQUIVOS",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/6. JOAO CRISOSTOMO/CAPA",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/6. JOAO CRISOSTOMO/MIOLO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/6. JOAO CRISOSTOMO/_ARQUIVOS",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/6. JOAO CRISOSTOMO/_IMPRESSAO",
+      "reason": "miolo=3, capa=3"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/ANTIGO - Parabolas/Onde está o teu tesour, aí está o teu coração/CAPA",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/ANTIGO - Parabolas/Onde está o teu tesour, aí está o teu coração/Impressão",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/ANTIGO - Parabolas/Onde está o teu tesour, aí está o teu coração/MIOLO",
+      "reason": "miolo=2, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/ANTIGO - Parabolas/Onde está o teu tesour, aí está o teu coração/MIOLO/miolo",
+      "reason": "miolo=9, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/ANTIGO - Parabolas/Sal da Terra/GRAFICA",
+      "reason": "miolo=3, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/_ARQUIVOS/CAPA",
+      "reason": "miolo=0, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/_ARQUIVOS/CAPA/capa - dura",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/_ARQUIVOS/MIOLO/Miolo completo",
+      "reason": "miolo=49, capa=0"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/_ARQUIVOS/_FINAL",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/7. PARABOLAS/_MOCKUPS",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/9. MINHAS PRIMEIRAS ORACOES/_BACKUP/FINAL",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/9. MINHAS PRIMEIRAS ORACOES/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "COALA",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/07. GUERREIROS/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "COALA",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/18. DINOSSAUROS/_IMPRESSAO",
+      "reason": "miolo=1, capa=2"
+    },
+    {
+      "selo": "COALA",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/02. ENCICLOPEDIA VOL 1/MIOLO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "COALA",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/02. ENCICLOPEDIA VOL 1/_ARQUIVOS",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "COALA",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/02. ENCICLOPEDIA VOL 1/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "ELDORIA",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ELDORIA/01. SAMIRA/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/01. HERCULES/_IMPRESSAO/COLORIDO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/01. HERCULES/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/02. MIDAS/_IMPRESSAO/COLORIDO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/02. MIDAS/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/03. PANDORA/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/04. ICARO/_IMPRESSAO/COLORIDO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/04. MITOS PARA JOVENS LEITORES/04. ICARO/_MOCKUP",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/06. MAPA EMOCOES/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "ILIOS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_ILIOS/06. MAPA EMOCOES/_MOCKUP",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "TERCEIROS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/03. HIPICA/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    },
+    {
+      "selo": "TERCEIROS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Elton",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "TERCEIROS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Espaços entre Lugares/MIOLO",
+      "reason": "miolo=1, capa=0"
+    },
+    {
+      "selo": "TERCEIROS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Espaços entre Lugares/_IMPRESSAO",
+      "reason": "missing_isbn"
+    },
+    {
+      "selo": "TERCEIROS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Matias/CAPA",
+      "reason": "miolo=0, capa=1"
+    },
+    {
+      "selo": "TERCEIROS",
+      "folder": "/Users/gabrielpereira/Documents/Editora/LIVROS/_TERCEIROS/Te Encontro no Céu/_IMPRESSAO",
+      "reason": "miolo=2, capa=2"
+    }
+  ]
+}

@@ -29,9 +29,11 @@ from link_collectors import (  # noqa: E402
     collect_umlivro_url,
     is_valid_channel_url,
 )
+from lp_engine import build_book_lp_assets  # noqa: E402
 from lp_sync import sync_landing_page_seller_urls  # noqa: E402
 from pod_catalog_audit import run_audit  # noqa: E402
 from pod_client import inspect_pod_portal  # noqa: E402
+from pod_ftp_backup import DEFAULT_LIVROS_ROOT, write_ftp_backup_plan  # noqa: E402
 from pod_upload import init_manifest_from_concordia, upload_book_to_pod  # noqa: E402
 from publish_verifier import verify_publish  # noqa: E402
 
@@ -223,6 +225,19 @@ def build_parser() -> argparse.ArgumentParser:
     p_verify.add_argument("--book-dir", required=True, help="Slug em inputs/ ou caminho do livro")
     p_verify.add_argument("--strict", action="store_true", help="Retorna exit code 2 se algum gate reprovar")
     p_verify.add_argument("--lp-yaml", type=Path, default=None, help="Caminho explícito do YAML da Landing Page")
+
+    p_lp = sub.add_parser("build-lp-assets", help="Extrai páginas internas e capa via engine catalogo-backoffice")
+    p_lp.add_argument("--miolo", required=True, type=Path)
+    p_lp.add_argument("--cover", type=Path, default=None)
+    p_lp.add_argument("--output-dir", required=True, type=Path)
+
+    p_ftp = sub.add_parser(
+        "plan-ftp-backup",
+        help="Escaneia pastas por selo e gera plano de backup FTP (/<SELO>/<ISBN>/...)",
+    )
+    p_ftp.add_argument("--livros-root", type=Path, default=DEFAULT_LIVROS_ROOT)
+    p_ftp.add_argument("--output", type=Path, default=PUBLISH_DIR / "reports" / "ftp_backup_plan.json")
+    p_ftp.add_argument("--selos", default="", help="Lista separada por vírgula (ex: TERCEIROS,COALA)")
     return parser
 
 
@@ -286,6 +301,21 @@ def main(argv: List[str] | None = None) -> int:
             print(f"   {mark} {gate['name']}: {gate['detail']}")
         print(f"   📄 Receipt: {receipt_path}")
         return exit_code
+    if args.action == "build-lp-assets":
+        return build_book_lp_assets(args.miolo, args.cover, args.output_dir)
+    if args.action == "plan-ftp-backup":
+        selos = [s.strip().upper() for s in args.selos.split(",") if s.strip()] or None
+        plan = write_ftp_backup_plan(
+            output_path=args.output,
+            livros_root=args.livros_root,
+            selos=selos,
+        )
+        print(
+            f"✅ Plano FTP gerado | pares={plan['total_pairs']} | "
+            f"não pareados={plan['total_unpaired']} | por selo={plan['summary_by_selo']}"
+        )
+        print(f"   Arquivo: {args.output}")
+        return 0
     return 1
 
 
