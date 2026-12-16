@@ -8,13 +8,13 @@
     "TERCEIROS"
   ],
   "summary_by_selo": {
-    "CIA DE JESUS": 13,
-    "COALA": 31,
+    "CIA DE JESUS": 14,
+    "COALA": 18,
     "ELDORIA": 2,
     "ILIOS": 7,
     "TERCEIROS": 5
   },
-  "total_pairs": 58,
+  "total_pairs": 46,
   "total_unpaired": 70,
   "pairs": [
     {
@@ -60,6 +60,17 @@
       "capa_ftp_path": "/CIA DE JESUS/9786580303106/9786580303106_capa.pdf",
       "miolo_size_bytes": 6757111,
       "capa_size_bytes": 3722748
+    },
+    {
+      "selo": "CIA DE JESUS",
+      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/19. ESMOLAS ESPIRITUAIS/_IMPRESSAO",
+      "isbn": "9786580303120",
+      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/19. ESMOLAS ESPIRITUAIS/_IMPRESSAO/9786580303120_miolo.pdf",
+      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_CIA DE JESUS/19. ESMOLAS ESPIRITUAIS/_IMPRESSAO/9786580303120_capa.pdf",
+      "miolo_ftp_path": "/CIA DE JESUS/9786580303120/9786580303120_miolo.pdf",
+      "capa_ftp_path": "/CIA DE JESUS/9786580303120/9786580303120_capa.pdf",
+      "miolo_size_bytes": 7070294,
+      "capa_size_bytes": 3149679
     },
     {
       "selo": "CIA DE JESUS",
@@ -173,17 +184,6 @@
     },
     {
       "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/bookwire",
-      "isbn": "9786598353735",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/bookwire/9786598353735_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/01. ANIMAIS/_IMPRESSAO/bookwire/9786598353735_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353735/9786598353735_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353735/9786598353735_capa.pdf",
-      "miolo_size_bytes": 13310974,
-      "capa_size_bytes": 2752064
-    },
-    {
-      "selo": "COALA",
       "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO",
       "isbn": "9786598353728",
       "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/9786598353728_bookblock.pdf",
@@ -192,17 +192,6 @@
       "capa_ftp_path": "/COALA/9786598353728/9786598353728_capa.pdf",
       "miolo_size_bytes": 8146777,
       "capa_size_bytes": 1058325
-    },
-    {
-      "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/bookwire",
-      "isbn": "9786598353728",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/bookwire/9786598353728_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/02. FRUTAS/_IMPRESSAO/bookwire/9786598353728_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353728/9786598353728_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353728/9786598353728_capa.pdf",
-      "miolo_size_bytes": 8178229,
-      "capa_size_bytes": 1058358
     },
     {
       "selo": "COALA",
@@ -217,17 +206,6 @@
     },
     {
       "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/bookwire",
-      "isbn": "9786598353704",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/bookwire/9786598353704_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/03. ELEMENTOS DA NATUREZA/_IMPRESSAO/bookwire/9786598353704_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353704/9786598353704_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353704/9786598353704_capa.pdf",
-      "miolo_size_bytes": 12727913,
-      "capa_size_bytes": 1698907
-    },
-    {
-      "selo": "COALA",
       "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO",
       "isbn": "9786598353711",
       "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/9786598353711_bookblock.pdf",
@@ -236,17 +214,6 @@
       "capa_ftp_path": "/COALA/9786598353711/9786598353711_capa.pdf",
       "miolo_size_bytes": 14068884,
       "capa_size_bytes": 1034151
-    },
-    {
-      "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/bookwire",
-      "isbn": "9786598353711",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/bookwire/9786598353711_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/04. OFICIOS/_IMPRESSAO/bookwire/9786598353711_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353711/9786598353711_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353711/9786598353711_capa.pdf",
-      "miolo_size_bytes": 14141453,
-      "capa_size_bytes": 1034195
     },
     {
       "selo": "COALA",
@@ -261,17 +228,6 @@
     },
     {
       "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/bookwire",
-      "isbn": "9786598353742",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/bookwire/9786598353742_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/05. INSETOS/_IMPRESSAO/bookwire/9786598353742_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353742/9786598353742_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353742/9786598353742_capa.pdf",
-      "miolo_size_bytes": 10997897,
-      "capa_size_bytes": 1031225
-    },
-    {
-      "selo": "COALA",
       "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO",
       "isbn": "9786598353773",
       "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/9786598353773_bookblock.pdf",
@@ -280,28 +236,6 @@
       "capa_ftp_path": "/COALA/9786598353773/9786598353773_capa.pdf",
       "miolo_size_bytes": 13290304,
       "capa_size_bytes": 2623783
-    },
-    {
-      "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/bookwire",
-      "isbn": "9786598353773",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/bookwire/9786598353773_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/06. PEIXES/_IMPRESSAO/bookwire/9786598353773_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353773/9786598353773_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353773/9786598353773_capa.pdf",
-      "miolo_size_bytes": 13574545,
-      "capa_size_bytes": 2623886
-    },
-    {
-      "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/07. GUERREIROS/_IMPRESSAO/bookwire",
-      "isbn": "9786598353759",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/07. GUERREIROS/_IMPRESSAO/bookwire/9786598353759_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/07. GUERREIROS/_IMPRESSAO/bookwire/9786598353759_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353759/9786598353759_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353759/9786598353759_capa.pdf",
-      "miolo_size_bytes": 7510764,
-      "capa_size_bytes": 2597541
     },
     {
       "selo": "COALA",
@@ -316,17 +250,6 @@
     },
     {
       "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/bookwire",
-      "isbn": "9786598353766",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/bookwire/9786598353766_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/08. MILITARES/_IMPRESSAO/bookwire/9786598353766_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353766/9786598353766_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353766/9786598353766_capa.pdf",
-      "miolo_size_bytes": 9617773,
-      "capa_size_bytes": 2022560
-    },
-    {
-      "selo": "COALA",
       "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO",
       "isbn": "9786598353797",
       "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/9786598353797_bookblock.pdf",
@@ -335,17 +258,6 @@
       "capa_ftp_path": "/COALA/9786598353797/9786598353797_capa.pdf",
       "miolo_size_bytes": 13431818,
       "capa_size_bytes": 1335128
-    },
-    {
-      "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/bookwire",
-      "isbn": "9786598353797",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/bookwire/9786598353797_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/09. CORES/_IMPRESSAO/bookwire/9786598353797_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786598353797/9786598353797_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786598353797/9786598353797_capa.pdf",
-      "miolo_size_bytes": 13459756,
-      "capa_size_bytes": 1335180
     },
     {
       "selo": "COALA",
@@ -360,17 +272,6 @@
     },
     {
       "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/bookwire",
-      "isbn": "9786583247001",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/bookwire/9786583247001_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/10. BEBES/_IMPRESSAO/bookwire/9786583247001_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786583247001/9786583247001_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786583247001/9786583247001_capa.pdf",
-      "miolo_size_bytes": 8673834,
-      "capa_size_bytes": 1012036
-    },
-    {
-      "selo": "COALA",
       "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO",
       "isbn": "9786583247018",
       "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/9786583247018_bookblock.pdf",
@@ -379,17 +280,6 @@
       "capa_ftp_path": "/COALA/9786583247018/9786583247018_capa.pdf",
       "miolo_size_bytes": 6604588,
       "capa_size_bytes": 1550045
-    },
-    {
-      "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/bookwire",
-      "isbn": "9786583247018",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/bookwire/9786583247018_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/11. VEICULOS/_IMPRESSAO/bookwire/9786583247018_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786583247018/9786583247018_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786583247018/9786583247018_capa.pdf",
-      "miolo_size_bytes": 6605385,
-      "capa_size_bytes": 1550143
     },
     {
       "selo": "COALA",
@@ -404,17 +294,6 @@
     },
     {
       "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/bookwire",
-      "isbn": "9786583247025",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/bookwire/9786583247025_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/12. PEDRAS/_IMPRESSAO/bookwire/9786583247025_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786583247025/9786583247025_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786583247025/9786583247025_capa.pdf",
-      "miolo_size_bytes": 12132979,
-      "capa_size_bytes": 937710
-    },
-    {
-      "selo": "COALA",
       "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO",
       "isbn": "9786583247032",
       "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/9786583247032_bookblock.pdf",
@@ -423,17 +302,6 @@
       "capa_ftp_path": "/COALA/9786583247032/9786583247032_capa.pdf",
       "miolo_size_bytes": 6164530,
       "capa_size_bytes": 2137803
-    },
-    {
-      "selo": "COALA",
-      "book_dir": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/bookwire",
-      "isbn": "9786583247032",
-      "miolo_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/bookwire/9786583247032_bookblock.pdf",
-      "capa_local": "/Users/gabrielpereira/Documents/Editora/LIVROS/_COALA/01. ENCICLOPEDIA ILUSTRADA/13. NATAL/_IMPRESSAO/bookwire/9786583247032_cover.pdf",
-      "miolo_ftp_path": "/COALA/9786583247032/9786583247032_miolo.pdf",
-      "capa_ftp_path": "/COALA/9786583247032/9786583247032_capa.pdf",
-      "miolo_size_bytes": 6166428,
-      "capa_size_bytes": 2138239
     },
     {
       "selo": "COALA",

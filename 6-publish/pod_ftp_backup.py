@@ -57,6 +57,7 @@ def scan_selo_pdfs(
     selected = set(selos) if selos else set(SELO_DIRS.values())
     pairs: list[FtpBookPair] = []
     unpaired: list[dict[str, str]] = []
+    seen_isbns: set[str] = set()
 
     for dir_name, selo in SELO_DIRS.items():
         if selo not in selected:
@@ -67,6 +68,8 @@ def scan_selo_pdfs(
 
         by_folder: dict[Path, dict[str, list[Path]]] = {}
         for pdf in sorted(selo_root.rglob("*.pdf")):
+            if any(part.lower() == "bookwire" for part in pdf.parts):
+                continue
             kind = _classify_pdf(pdf)
             if not kind:
                 continue
@@ -93,6 +96,9 @@ def scan_selo_pdfs(
                         }
                     )
                     continue
+                if isbn in seen_isbns:
+                    continue
+                seen_isbns.add(isbn)
                 target_dir = f"/{selo}/{isbn}"
                 pairs.append(
                     FtpBookPair(
