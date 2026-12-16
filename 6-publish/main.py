@@ -34,6 +34,7 @@ from lp_sync import sync_landing_page_seller_urls  # noqa: E402
 from pod_catalog_audit import run_audit  # noqa: E402
 from pod_client import inspect_pod_portal  # noqa: E402
 from pod_ftp_backup import DEFAULT_LIVROS_ROOT, write_ftp_backup_plan  # noqa: E402
+from pod_sync_ops import VALID_SYNC_MODES, run_pod_sync  # noqa: E402
 from pod_upload import init_manifest_from_concordia, upload_book_to_pod  # noqa: E402
 from publish_verifier import verify_publish  # noqa: E402
 
@@ -238,6 +239,15 @@ def build_parser() -> argparse.ArgumentParser:
     p_ftp.add_argument("--livros-root", type=Path, default=DEFAULT_LIVROS_ROOT)
     p_ftp.add_argument("--output", type=Path, default=PUBLISH_DIR / "reports" / "ftp_backup_plan.json")
     p_ftp.add_argument("--selos", default="", help="Lista separada por vírgula (ex: TERCEIROS,COALA)")
+
+    p_sync_pod = sub.add_parser(
+        "sync-pod",
+        help="Valida ou sincroniza preços, sinopses e papel P&B no Portal PoD (dry-run por padrão)",
+    )
+    p_sync_pod.add_argument("--mode", required=True, choices=list(VALID_SYNC_MODES))
+    p_sync_pod.add_argument("--isbns", default="", help="Lista separada por vírgula")
+    p_sync_pod.add_argument("--execute", action="store_true")
+    p_sync_pod.add_argument("--report", type=Path, default=PUBLISH_DIR / "reports" / "pod_audit_report.json")
     return parser
 
 
@@ -315,6 +325,18 @@ def main(argv: List[str] | None = None) -> int:
             f"não pareados={plan['total_unpaired']} | por selo={plan['summary_by_selo']}"
         )
         print(f"   Arquivo: {args.output}")
+        return 0
+    if args.action == "sync-pod":
+        isbn_list = [s.strip() for s in args.isbns.split(",") if s.strip()] or None
+        res = run_pod_sync(
+            mode=args.mode,
+            report_path=args.report,
+            env_path=PUBLISH_DIR / ".env.local",
+            browsers_dir=LOCAL_BROWSERS_DIR,
+            isbns=isbn_list,
+            execute=args.execute,
+        )
+        print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
     return 1
 
