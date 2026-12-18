@@ -19,6 +19,10 @@ scenes:
         path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_cavalos.png
         sha256: bb9d2c87620c85cd8799d8b0464257df1dbf538a16a99d763f9136d1aee3e441
         status: approved
+      - id: filho_sai_weng
+        path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/sprites/sprite_filho_sai_weng.png
+        sha256: 8e1e88701876990701d426a38a532bd31d0cb8991789cd0ad29d062011fe31f1
+        status: approved
     prop_sprites:
       - id: arquitetura_elementos
         path: outputs/cronicas_chinesas_para_pequenos_guerreiros/foxwood_harness/conto_01/environments/env_arquitetura_elementos.png
