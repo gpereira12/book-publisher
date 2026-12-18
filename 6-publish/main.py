@@ -46,7 +46,6 @@ from lp_sync import sync_landing_page_seller_urls  # noqa: E402
 from pod_catalog_audit import resolve_tenant_id, run_audit  # noqa: E402
 from pod_client import inspect_pod_portal  # noqa: E402
 from pod_ftp_backup import DEFAULT_LIVROS_ROOT, parse_selo_dirs_arg, write_ftp_backup_plan  # noqa: E402
-from pod_sales_sync import main as pod_sales_sync_main  # noqa: E402
 from pod_sync_ops import VALID_SYNC_MODES, run_pod_sync  # noqa: E402
 from pod_upload import init_manifest_from_concordia, upload_book_to_pod  # noqa: E402
 from publish_verifier import verify_publish  # noqa: E402
@@ -396,24 +395,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_sync_pod.add_argument("--isbns", default="", help="Lista separada por vírgula")
     p_sync_pod.add_argument("--execute", action="store_true")
     p_sync_pod.add_argument("--report", type=Path, default=PUBLISH_DIR / "reports" / "pod_audit_report.json")
-
-    p_sync_pod_sales = sub.add_parser(
-        "sync-pod-sales",
-        parents=[sub_parent],
-        help="Sincroniza vendas, pedidos, AR (caixa) e cash_receipts PoD (dry-run por padrão)",
-    )
-    p_sync_pod_sales.add_argument("--seed-config", action="store_true")
-    p_sync_pod_sales.add_argument("--client-person-id", default=None)
-    p_sync_pod_sales.add_argument("--client-person-name", default=None)
-    p_sync_pod_sales.add_argument("--config-json", type=Path, default=None)
-    p_sync_pod_sales.add_argument("--mode", choices=("incremental", "full"), default="incremental")
-    p_sync_pod_sales.add_argument("--days", type=int, default=90)
-    p_sync_pod_sales.add_argument("--input-json", type=Path, default=None)
-    p_sync_pod_sales.add_argument("--save-backup", type=Path, default=None)
-    p_sync_pod_sales.add_argument("--migrate-legacy-ar", action="store_true")
-    p_sync_pod_sales.add_argument("--dry-run", action="store_true")
-    p_sync_pod_sales.add_argument("--apply", action="store_true")
-    p_sync_pod_sales.add_argument("--json", action="store_true")
     return parser
 
 
@@ -610,29 +591,6 @@ def main(argv: List[str] | None = None) -> int:
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
-    if args.action == "sync-pod-sales":
-        cli_argv: List[str] = ["--env-file", str(env_path), "--mode", args.mode, "--days", str(args.days)]
-        if args.seed_config:
-            cli_argv.append("--seed-config")
-        if args.client_person_id:
-            cli_argv.extend(["--client-person-id", args.client_person_id])
-        if args.client_person_name:
-            cli_argv.extend(["--client-person-name", args.client_person_name])
-        if args.config_json:
-            cli_argv.extend(["--config-json", str(args.config_json)])
-        if args.input_json:
-            cli_argv.extend(["--input-json", str(args.input_json)])
-        if args.save_backup:
-            cli_argv.extend(["--save-backup", str(args.save_backup)])
-        if args.migrate_legacy_ar:
-            cli_argv.append("--migrate-legacy-ar")
-        if args.dry_run:
-            cli_argv.append("--dry-run")
-        if args.apply:
-            cli_argv.append("--apply")
-        if args.json:
-            cli_argv.append("--json")
-        return pod_sales_sync_main(cli_argv)
     return 1
 
 
