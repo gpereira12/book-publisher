@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 hub.py — CLI única do Hub Editorial (Boutique de Livros).
-Orquestra: init | ingest | edit | illustrate | layout | cover | ship | publish | queue | status | doctor
+Orquestra: init | ingest | edit | illustrate | layout | cover | ship | publish | okf | queue | status | doctor
 """
 
 from __future__ import annotations
@@ -25,6 +25,7 @@ from shared.editorial_receipt import (  # noqa: E402
     build_editorial_receipt,
     write_editorial_receipt,
 )
+from shared.okf import is_okf_book, validate_okf_bundle  # noqa: E402
 from shared.stack_diagnostics import (  # noqa: E402
     diagnose_optional_stack,
     diagnose_required_binaries,
@@ -118,8 +119,15 @@ def cmd_status(book_arg: str) -> int:
 
     has_orig = (book_dir / "texto_original.md").exists()
     has_rev = (book_dir / "texto_revisado.md").exists()
+    has_manuscrito = (book_dir / "manuscrito_revisado.md").exists() or (book_dir / "manuscrito.md").exists()
+    has_assets_manifest = (book_dir / "assets.manifest.yaml").exists()
     has_comic = (book_dir / "comic_script.yaml").exists()
     has_plano = (book_dir / "plano_ilustracoes.yaml").exists()
+
+    okf_valid: bool | None = None
+    if is_okf_book(book_dir):
+        okf_issues = validate_okf_bundle(book_dir)
+        okf_valid = not any(issue.severity == "error" for issue in okf_issues)
 
     pdfs = sorted(outputs["pdf"].glob("*.pdf"))
     epubs = sorted(outputs["epub"].glob("*.epub"))
@@ -130,6 +138,10 @@ def cmd_status(book_arg: str) -> int:
         "slug": cfg.slug,
         "titulo": cfg.titulo,
         "autor": cfg.autor,
+        "structure": cfg.structure,
+        "universe_uid": cfg.universe_uid,
+        "chapters_count": len(cfg.chapters),
+        "okf_valid": okf_valid,
         "mode": cfg.layout.mode,
         "preset": cfg.layout.preset,
         "format": cfg.layout.format,
@@ -137,6 +149,8 @@ def cmd_status(book_arg: str) -> int:
         "sources": {
             "texto_original": has_orig,
             "texto_revisado": has_rev,
+            "manuscrito": has_manuscrito,
+            "assets_manifest": has_assets_manifest,
             "comic_script": has_comic,
             "plano_ilustracoes": has_plano,
             "book_index_db": db_file.exists(),
@@ -178,6 +192,7 @@ def main(argv: List[str] | None = None) -> int:
         ("cover", "4-cover/main.py"),
         ("ship", "5-ship/main.py"),
         ("publish", "6-publish/main.py"),
+        ("okf", "1-draft/okf_cli.py"),
         ("queue", "shared/editorial_queue_cli.py"),
     ):
         sp = sub.add_parser(name, help=f"Executa {script}", add_help=False)

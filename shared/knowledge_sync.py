@@ -16,9 +16,11 @@ import yaml
 from shared.db_engine import connect, database_path, initialize_book_database, transaction
 from shared.knowledge_contract import validate_knowledge_payload
 from shared.merkle import hash_node, refresh_work_merkle_roots
+from shared.okf import is_okf_book, load_okf_knowledge_payload
 
 
 _ENTITY_NAMESPACE: Final = uuid.UUID("3d8b64b7-bc8c-4d42-934b-cf81ed89389f")
+OKF_KNOWLEDGE_SOURCE_KEY: Final[str] = "okf:bundle"
 
 
 @dataclass(frozen=True, slots=True)
@@ -77,23 +79,16 @@ def _scene_id(connection, scene_uid: str | None) -> int | None:
     return int(row[0])
 
 
-def sync_knowledge_yaml(
+def _ingest_knowledge_payload(
     book_dir: str | Path,
+    payload: dict[str, Any],
     *,
-    yaml_path: str | Path = "knowledge.yaml",
+    relative_path: str,
+    digest: str,
     authority: str = "editorial_dossier",
     extract_mentions: bool = True,
 ) -> KnowledgeSyncReport:
     root = Path(book_dir).expanduser().resolve()
-    path = Path(yaml_path)
-    path = path.resolve() if path.is_absolute() else (root / path).resolve()
-    try:
-        relative_path = path.relative_to(root).as_posix()
-    except ValueError as exc:
-        raise ValueError("o YAML deve estar dentro da pasta do livro") from exc
-    raw = path.read_bytes()
-    digest = hashlib.sha256(raw).hexdigest()
-    payload = _load_yaml(path)
     validate_knowledge_payload(payload)
     db_path = initialize_book_database(root)
     connection = connect(db_path)
@@ -407,14 +402,106 @@ def sync_knowledge_yaml(
     return KnowledgeSyncReport(source_sha256=digest, **counts)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Ingere conhecimento YAML no índice do livro")
+def sync_knowledge_yaml(
+    book_dir: str | Path,
+    *,
+    yaml_path: str | Path = "knowledge.yaml",
+    authority: str = "editorial_dossier",
+    extract_mentions: bool = True,
+) -> KnowledgeSyncReport:
+    root = Path(book_dir).expanduser().resolve()
+    path = Path(yaml_path)
+    path = path.resolve() if path.is_absolute() else (root / path).resolve()
+    try:
+        relative_path = path.relative_to(root).as_posix()
+    except ValueError as exc:
+        raise ValueError("o YAML deve estar dentro da pasta do livro") from exc
+    raw = path.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    payload = _load_yaml(path)
+    return _ingest_knowledge_payload(
+        root,
+        payload,
+        relative_path=relative_path,
+        digest=digest,
+        authority=authority,
+        extract_mentions=extract_mentions,
+    )
+
+
+def sync_okf_knowledge(
+    book_dir: str | Path,
+    *,
+    include_universe: bool = True,
+    authority: str = "editorial_dossier",
+    extract_mentions: bool = True,
+) -> KnowledgeSyncReport:
+    """Agrega e ingere entidades, relações, estados e claims de um bundle OKF."""
+    root = Path(book_dir).expanduser().resolve()
+    if not root.is_dir():
+        raise NotADirectoryError(f"pasta do livro não encontrada: {root}")
+    payload, digest, _relative_sources = load_okf_knowledge_payload(
+        root,
+        include_universe=include_universe,
+    )
+    return _ingest_knowledge_payload(
+        root,
+        payload,
+        relative_path=OKF_KNOWLEDGE_SOURCE_KEY,
+        digest=digest,
+        authority=authority,
+        extract_mentions=extract_mentions,
+    )
+
+
+def _build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Ingere conhecimento YAML ou OKF no índice do livro"
+    )
     parser.add_argument("book_dir")
-    parser.add_argument("--yaml", default="knowledge.yaml")
+    parser.add_argument(
+        "--yaml",
+        default=None,
+        help="Arquivo YAML de conhecimento (padrão: knowledge.yaml)",
+    )
+    parser.add_argument(
+        "--okf",
+        action="store_true",
+        help="Ingere cards de conhecimento do bundle OKF",
+    )
+    parser.add_argument(
+        "--no-universe",
+        action="store_true",
+        help="No modo OKF, ignora entidades herdadas do universo pai",
+    )
     parser.add_argument("--no-mentions", action="store_true")
     parser.add_argument("--json", action="store_true")
-    args = parser.parse_args()
-    report = sync_knowledge_yaml(args.book_dir, yaml_path=args.yaml, extract_mentions=not args.no_mentions)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = _build_parser().parse_args(argv)
+    book_path = Path(args.book_dir).expanduser().resolve()
+    if args.okf and args.yaml is not None:
+        raise SystemExit("não é possível combinar --okf com --yaml")
+    use_okf = args.okf or (
+        args.yaml is None
+        and is_okf_book(book_path)
+        and not (book_path / "knowledge.yaml").is_file()
+    )
+    if use_okf:
+        report = sync_okf_knowledge(
+            book_path,
+            include_universe=not args.no_universe,
+            extract_mentions=not args.no_mentions,
+        )
+    else:
+        yaml_target = args.yaml if args.yaml is not None else "knowledge.yaml"
+        report = sync_knowledge_yaml(
+            book_path,
+            yaml_path=yaml_target,
+            extract_mentions=not args.no_mentions,
+        )
     payload = asdict(report)
     print(json.dumps(payload, ensure_ascii=False, indent=2) if args.json else payload)
 

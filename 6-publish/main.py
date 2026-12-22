@@ -43,6 +43,8 @@ from link_collectors import (  # noqa: E402
 )
 from lp_engine import build_book_lp_assets  # noqa: E402
 from lp_sync import sync_landing_page_seller_urls  # noqa: E402
+from okf_ftp_sync import plan_okf_ftp_sync, write_okf_ftp_plan  # noqa: E402
+from okf_lp_bridge import build_storefront_lp_yaml_from_okf  # noqa: E402
 from pod_catalog_audit import resolve_tenant_id, run_audit  # noqa: E402
 from pod_client import inspect_pod_portal  # noqa: E402
 from pod_ftp_backup import DEFAULT_LIVROS_ROOT, parse_selo_dirs_arg, write_ftp_backup_plan  # noqa: E402
@@ -395,6 +397,27 @@ def build_parser() -> argparse.ArgumentParser:
     p_sync_pod.add_argument("--isbns", default="", help="Lista separada por vírgula")
     p_sync_pod.add_argument("--execute", action="store_true")
     p_sync_pod.add_argument("--report", type=Path, default=PUBLISH_DIR / "reports" / "pod_audit_report.json")
+
+    p_okf_ftp = sub.add_parser(
+        "plan-okf-ftp",
+        parents=[sub_parent],
+        help="Gera plano dry-run de sync FTP Concordia para bundle OKF + imagens + PDFs",
+    )
+    p_okf_ftp.add_argument("--book-dir", required=True, help="Slug em inputs/ ou caminho do livro OKF")
+    p_okf_ftp.add_argument("--output", type=Path, default=None, help="Grava plano JSON no arquivo informado")
+    p_okf_ftp.add_argument("--selo", default=None, help="Sobrescreve a pasta de selo no FTP")
+    p_okf_ftp.add_argument("--no-pdfs", action="store_true", help="Ignora PDFs finais em outputs/<slug>/")
+    p_okf_ftp.add_argument("--no-universe", action="store_true", help="Ignora arquivos OKF do universo pai")
+    p_okf_ftp.add_argument("--state", type=Path, default=None, help="JSON de estado anterior para sync incremental")
+
+    p_okf_lp = sub.add_parser(
+        "build-lp-from-okf",
+        parents=[sub_parent],
+        help="Gera YAML canônico de Landing Page do storefront a partir de um bundle OKF",
+    )
+    p_okf_lp.add_argument("--book-dir", required=True, help="Slug em inputs/ ou caminho do livro OKF")
+    p_okf_lp.add_argument("--output", type=Path, default=None, help="Grava YAML gerado no caminho informado")
+    p_okf_lp.add_argument("--asset-base-url", default=None, help="Sobrescreve asset-base-url no YAML")
     return parser
 
 
@@ -590,6 +613,39 @@ def main(argv: List[str] | None = None) -> int:
             execute=args.execute,
         )
         print(json.dumps(res, ensure_ascii=False, indent=2))
+        return 0
+    if args.action == "plan-okf-ftp":
+        plan = plan_okf_ftp_sync(
+            args.book_dir,
+            repo_root=PUBLISH_DIR.parent,
+            selo_override=args.selo,
+            include_universe=not args.no_universe,
+            include_pdfs=not args.no_pdfs,
+            previous_state_path=args.state,
+        )
+        if args.output is not None:
+            out_path = write_okf_ftp_plan(plan, args.output)
+            print(
+                f"✅ Plano OKF FTP (dry-run) | selo={plan['selo']} | destino={plan['remote_root']} | "
+                f"okf={plan['total_okf_files']} | imagens={plan['total_images']} | "
+                f"pdfs={plan['total_pdfs']} | universo={plan['total_universe_files']} | "
+                f"upload={plan['total_upload']} | skip={plan['total_skip_unchanged']}"
+            )
+            print(f"   Arquivo: {out_path}")
+        else:
+            print(json.dumps(plan, ensure_ascii=False, indent=2))
+        return 0
+    if args.action == "build-lp-from-okf":
+        yaml_content = build_storefront_lp_yaml_from_okf(
+            args.book_dir,
+            asset_base_url=args.asset_base_url,
+        )
+        if args.output is not None:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
+            args.output.write_text(yaml_content, encoding="utf-8")
+            print(f"✅ Landing Page YAML gerada em: {args.output}")
+        else:
+            print(yaml_content, end="")
         return 0
     return 1
 

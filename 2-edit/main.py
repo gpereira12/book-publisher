@@ -35,15 +35,34 @@ def utc_now() -> datetime:
     return datetime.now(timezone.utc)
 
 
-def resolve_source_file(book_dir: Path, source: str) -> Path:
+def resolve_source_file(book_dir: Path, source: str, chapter: str | None = None) -> Path:
+    if chapter:
+        bdir_resolved = book_dir.resolve()
+        selected = (bdir_resolved / chapter).resolve()
+        try:
+            selected.relative_to(bdir_resolved)
+        except ValueError as exc:
+            raise ValueError(f"Capítulo fora do diretório do livro: {chapter}") from exc
+        if not selected.exists():
+            raise FileNotFoundError(f"Capítulo não encontrado: {selected}")
+        return selected
+
+    okf_revised = book_dir / "manuscrito_revisado.md"
+    okf_original = book_dir / "manuscrito.md"
     original = book_dir / "texto_original.md"
     revised = book_dir / "texto_revisado.md"
+
     if source == "original":
-        selected = original
+        selected = original if original.exists() else (okf_original if okf_original.exists() else original)
     elif source == "revised":
-        selected = revised
+        selected = okf_revised if okf_revised.exists() else revised
     else:
-        selected = revised if revised.exists() else original
+        selected = original
+        for candidate in (okf_revised, okf_original, revised, original):
+            if candidate.exists():
+                selected = candidate
+                break
+
     if not selected.exists():
         raise FileNotFoundError(f"Manuscrito não encontrado: {selected}")
     return selected
@@ -60,8 +79,13 @@ def backup_file(path: Path, now: datetime | None = None) -> Path:
     return backup
 
 
-def write_active_revision(book_dir: Path, content: str) -> Tuple[Path, Path | None]:
-    target = book_dir / "texto_revisado.md"
+def write_active_revision(
+    book_dir: Path,
+    content: str,
+    *,
+    target_path: Path | None = None,
+) -> Tuple[Path, Path | None]:
+    target = target_path or (book_dir / "texto_revisado.md")
     backup = backup_file(target) if target.exists() else None
     target.write_text(content, encoding="utf-8")
     return target, backup
@@ -718,6 +742,7 @@ def parse_args() -> argparse.Namespace:
     modes.add_argument("--compare", dest="mode", action="store_const", const="compare", help="Compara texto_original.md e texto_revisado.md")
     parser.set_defaults(mode="audit")
     parser.add_argument("--source", choices=("auto", "original", "revised"), default="auto", help="Fonte da auditoria; auto prefere o revisado existente")
+    parser.add_argument("--chapter", default=None, help="Caminho relativo de capítulo OKF para revisão individual (ex: capitulos/01-capitulo.md)")
     parser.add_argument("--auto-approve", action="store_true", help="Dispara o Layout após --apply-safe-fixes")
     parser.add_argument("--force", action="store_true", help="Permite --auto-approve mesmo se verdict for revisao_necessaria")
     parser.add_argument("--diff-guard", action="store_true", help="Valida integridade word-level (termos protegidos, citações e drift <= 15%%)")
@@ -785,20 +810,32 @@ def _sync_shared_index_and_continuity(book_dir: Path, findings: List[Finding], r
     if str(repo_root) not in sys.path:
         sys.path.insert(0, str(repo_root))
     try:
+        import shared.knowledge_sync as knowledge_sync_mod
         from shared.continuity_auditor import audit_book_continuity
         from shared.db_engine import database_path
         from shared.knowledge_sync import sync_knowledge_yaml
+        from shared.okf import is_okf_book
         from shared.sync_engine import sync_book
 
         sync_book(book_dir)
-        for kname in ("knowledge.yaml", "dossie.yaml"):
-            kpath = book_dir / kname
-            if kpath.exists():
+        synced_okf = False
+        if is_okf_book(book_dir):
+            sync_okf_fn = getattr(knowledge_sync_mod, "sync_okf_knowledge", None)
+            if callable(sync_okf_fn):
                 try:
-                    sync_knowledge_yaml(book_dir, kpath)
+                    sync_okf_fn(book_dir)
+                    synced_okf = True
                 except Exception:
                     pass
-                break
+        if not synced_okf:
+            for kname in ("knowledge.yaml", "dossie.yaml"):
+                kpath = book_dir / kname
+                if kpath.exists():
+                    try:
+                        sync_knowledge_yaml(book_dir, yaml_path=kpath)
+                    except Exception:
+                        pass
+                    break
         db = database_path(book_dir)
         if db.exists():
             cont_issues = audit_book_continuity(db)
@@ -823,15 +860,17 @@ def _sync_shared_index_and_continuity(book_dir: Path, findings: List[Finding], r
 
 def main() -> None:
     args = parse_args()
-    book_dir = Path("inputs") / args.book_dir
-    report_dir = Path("outputs") / args.book_dir / "relatorios"
+    candidate_dir = Path(args.book_dir)
+    book_dir = candidate_dir.resolve() if candidate_dir.is_dir() else (Path("inputs") / args.book_dir)
+    report_slug = book_dir.name if candidate_dir.is_dir() else args.book_dir
+    report_dir = Path("outputs") / report_slug / "relatorios"
     report_dir.mkdir(parents=True, exist_ok=True)
 
     if args.mode == "compare":
-        original = book_dir / "texto_original.md"
-        revised = book_dir / "texto_revisado.md"
+        original = book_dir / "manuscrito.md" if (book_dir / "manuscrito.md").exists() and not (book_dir / "texto_original.md").exists() else (book_dir / "texto_original.md")
+        revised = book_dir / "manuscrito_revisado.md" if (book_dir / "manuscrito_revisado.md").exists() and not (book_dir / "texto_revisado.md").exists() else (book_dir / "texto_revisado.md")
         if not original.exists() or not revised.exists():
-            raise SystemExit("❌ A comparação exige texto_original.md e texto_revisado.md")
+            raise SystemExit("❌ A comparação exige manuscrito original e revisado")
         comparison_file = report_dir / "comparacao_original_revisado.md"
         comparison_file.write_text(create_comparison_report(original, revised), encoding="utf-8")
         print(f"📊 [Edit] Comparação gerada em: {comparison_file}")
@@ -853,8 +892,8 @@ def main() -> None:
         return
 
     try:
-        source_file = resolve_source_file(book_dir, args.source)
-    except FileNotFoundError as error:
+        source_file = resolve_source_file(book_dir, args.source, chapter=args.chapter)
+    except (FileNotFoundError, ValueError) as error:
         raise SystemExit(f"❌ {error}") from error
 
     print(f"🔍 [Edit] Auditando manuscrito sem sobrescrita implícita: {source_file}...")
@@ -895,9 +934,14 @@ def main() -> None:
             print(f"🛡️ [DiffGuard] OK (drift={diff_report.lexical_drift_ratio:.2%})")
 
     if args.mode == "apply-safe-fixes":
-        target = book_dir / "texto_revisado.md"
+        if args.chapter:
+            target = source_file
+        elif source_file.name in ("manuscrito.md", "manuscrito_revisado.md"):
+            target = book_dir / "manuscrito_revisado.md"
+        else:
+            target = book_dir / "texto_revisado.md"
         if corrections_count or not target.exists():
-            target, backup = write_active_revision(book_dir, audit["sanitized_content"])
+            target, backup = write_active_revision(book_dir, audit["sanitized_content"], target_path=target)
             print(f"✨ [Edit] Revisão ativa salva em: {target}")
             if backup:
                 print(f"🛡️ [Edit] Versão anterior preservada em: {backup}")

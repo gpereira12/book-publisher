@@ -23,11 +23,14 @@ for p in (str(REPO_ROOT), str(LAYOUT_DIR)):
 
 from engines import run_comic_engine, run_illustrated_engine, run_text_engine  # noqa: E402
 from shared.book_config import (  # noqa: E402
+    BookConfig,
     load_book_config,
     normalize_format_name,
     normalize_theme_name,
     resolve_book_dir,
+    resolve_book_outputs,
 )
+from shared.okf import is_okf_book, materialize_layout_manuscript  # noqa: E402
 
 VALID_TARGETS: Set[str] = {"pdf_print", "pdf_digital", "epub"}
 DEFAULT_TARGETS: List[str] = ["pdf_print", "pdf_digital", "epub"]
@@ -45,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Layout (Projeto 3): Diagramação multi-motor")
     parser.add_argument("--book-dir", required=True, help="Slug em inputs/ ou caminho do livro")
     parser.add_argument("--mode", choices=("text", "illustrated", "comic"), help="Sobrescreve layout.mode")
-    parser.add_argument("--preset", choices=("padrao", "romance", "apostila"), help="Sobrescreve layout.preset (modo text)")
+    parser.add_argument("--preset", choices=("padrao", "romance", "apostila", "ilios_bolso", "missa_musical", "enciclopedia"), help="Sobrescreve layout.preset (modo text)")
     parser.add_argument("--format", help="Formato físico (pocket, a5, 14x21, 16x23, trade, executive, a4)")
     parser.add_argument("--theme", help="Tema/paleta (creme, branco, nanquim, pergaminho, etc.)")
     parser.add_argument("--author", help="Sobrescreve autor")
@@ -60,6 +63,33 @@ def build_parser() -> argparse.ArgumentParser:
     # Retrocompatibilidade com --engine typst
     parser.add_argument("--engine", default="auto", help=argparse.SUPPRESS)
     return parser
+
+
+def resolve_layout_source(
+    cfg: BookConfig,
+    book_dir: Path,
+    *,
+    repo_root: Path = REPO_ROOT,
+) -> Path:
+    """Resolve o arquivo de entrada para diagramação sem gravar temporários em ``book_dir``."""
+    if cfg.layout.mode == "text" and cfg.layout.preset == "enciclopedia":
+        md_file = book_dir / "verbetes.yaml"
+        if not md_file.exists():
+            raise FileNotFoundError(f"Arquivo verbetes.yaml não encontrado em {book_dir}")
+        return md_file
+
+    if is_okf_book(book_dir):
+        outputs = resolve_book_outputs(repo_root, cfg.slug)
+        return materialize_layout_manuscript(book_dir, outputs["build"])
+
+    md_file = book_dir / "texto_revisado.md"
+    if not md_file.exists():
+        md_file = book_dir / "texto_original.md"
+    if not md_file.exists():
+        raise FileNotFoundError(
+            f"Nenhum manuscrito (texto_revisado.md ou texto_original.md) encontrado em {book_dir}"
+        )
+    return md_file
 
 
 def main() -> None:
@@ -98,11 +128,10 @@ def main() -> None:
             cbz=args.cbz,
         )
     else:
-        md_file = book_dir / "texto_revisado.md"
-        if not md_file.exists():
-            md_file = book_dir / "texto_original.md"
-        if not md_file.exists():
-            raise SystemExit(f"❌ Nenhum manuscrito (texto_revisado.md ou texto_original.md) encontrado em {book_dir}")
+        try:
+            md_file = resolve_layout_source(cfg, book_dir, repo_root=REPO_ROOT)
+        except FileNotFoundError as exc:
+            raise SystemExit(f"❌ {exc}") from exc
 
         if cfg.layout.mode == "illustrated":
             selected_chapters = (

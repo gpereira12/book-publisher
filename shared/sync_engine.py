@@ -12,14 +12,22 @@ import difflib
 import hashlib
 import json
 import sqlite3
+import tempfile
 import uuid
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Final
 
 from shared.db_engine import connect, initialize_book_database, transaction
-from shared.markdown_scene_parser import PARSER_VERSION, ChapterDraft, SceneDraft, parse_markdown
+from shared.markdown_scene_parser import (
+    PARSER_VERSION,
+    ChapterDraft,
+    ParsedManuscript,
+    SceneDraft,
+    parse_markdown,
+)
 from shared.merkle import MerkleRootSet, refresh_document_merkle_roots
+from shared.okf import assemble_manuscript, is_okf_book, parse_okf_document
 
 
 _UID_NAMESPACE: Final = uuid.UUID("3fb3a540-d7a1-4cd0-b5f8-c45171fa0c50")
@@ -58,10 +66,48 @@ def _parser_signature(
     )
 
 
+_OKF_SINGLE_FILE_CANDIDATES: Final[tuple[str, ...]] = (
+    "manuscrito_revisado.md",
+    "manuscrito.md",
+    "texto_revisado.md",
+    "texto_original.md",
+)
+_OKF_CHAPTERS_RELATIVE_PATH: Final[str] = "index.md#chapters"
+
+
+@dataclass(frozen=True, slots=True)
+class _ResolvedManuscript:
+    manuscript_path: str
+    relative_path: str
+    source_sha256: str
+    byte_size: int
+    modified_ns: int
+    file_path: Path | None = None
+    assembled_text: str | None = None
+
+
+def _has_okf_chapters(book_dir: Path) -> bool:
+    if not is_okf_book(book_dir):
+        return False
+    index_path = book_dir / "index.md"
+    try:
+        frontmatter = parse_okf_document(index_path).frontmatter
+    except (OSError, ValueError):
+        return False
+    raw_chapters = frontmatter.get("chapters")
+    return isinstance(raw_chapters, list) and len(raw_chapters) > 0
+
+
 def _resolve_manuscript(book_dir: Path, manuscript: str | Path | None) -> Path:
     if manuscript is None:
-        revised = book_dir / "texto_revisado.md"
-        path = revised if revised.exists() else book_dir / "texto_original.md"
+        if is_okf_book(book_dir):
+            path = next(
+                (book_dir / name for name in _OKF_SINGLE_FILE_CANDIDATES if (book_dir / name).is_file()),
+                book_dir / _OKF_SINGLE_FILE_CANDIDATES[0],
+            )
+        else:
+            revised = book_dir / "texto_revisado.md"
+            path = revised if revised.exists() else book_dir / "texto_original.md"
     else:
         candidate = Path(manuscript).expanduser()
         path = candidate if candidate.is_absolute() else book_dir / candidate
@@ -73,6 +119,71 @@ def _resolve_manuscript(book_dir: Path, manuscript: str | Path | None) -> Path:
     if not path.is_file():
         raise FileNotFoundError(f"manuscrito não encontrado: {path}")
     return path
+
+
+def _resolve_manuscript_source(
+    book_dir: Path,
+    manuscript: str | Path | None,
+) -> _ResolvedManuscript:
+    use_assembled = (
+        (manuscript is None and _has_okf_chapters(book_dir))
+        or (
+            manuscript is not None
+            and str(manuscript) == _OKF_CHAPTERS_RELATIVE_PATH
+            and _has_okf_chapters(book_dir)
+        )
+    )
+    if use_assembled:
+        assembled = assemble_manuscript(book_dir, prefer_revised=True)
+        return _ResolvedManuscript(
+            manuscript_path=str(book_dir / assembled.relative_path),
+            relative_path=assembled.relative_path,
+            source_sha256=assembled.source_sha256,
+            byte_size=assembled.byte_size,
+            modified_ns=assembled.modified_ns,
+            file_path=None,
+            assembled_text=assembled.text,
+        )
+
+    manuscript_path = _resolve_manuscript(book_dir, manuscript)
+    relative_path = manuscript_path.relative_to(book_dir).as_posix()
+    raw = manuscript_path.read_bytes()
+    stat = manuscript_path.stat()
+    return _ResolvedManuscript(
+        manuscript_path=str(manuscript_path),
+        relative_path=relative_path,
+        source_sha256=hashlib.sha256(raw).hexdigest(),
+        byte_size=len(raw),
+        modified_ns=stat.st_mtime_ns,
+        file_path=manuscript_path,
+        assembled_text=None,
+    )
+
+
+def _parse_resolved_manuscript(
+    resolved: _ResolvedManuscript,
+    *,
+    chapter_heading_level: int | None,
+    passage_target_words: int,
+    passage_overlap_paragraphs: int,
+) -> ParsedManuscript:
+    if resolved.file_path is not None:
+        return parse_markdown(
+            resolved.file_path,
+            chapter_heading_level=chapter_heading_level,
+            passage_target_words=passage_target_words,
+            passage_overlap_paragraphs=passage_overlap_paragraphs,
+        )
+    assert resolved.assembled_text is not None
+    with tempfile.TemporaryDirectory(prefix="okf-sync-") as temp_dir:
+        assembled_path = Path(temp_dir) / "assembled_manuscript.md"
+        assembled_path.write_text(resolved.assembled_text, encoding="utf-8")
+        return parse_markdown(
+            assembled_path,
+            chapter_heading_level=chapter_heading_level,
+            passage_target_words=passage_target_words,
+            passage_overlap_paragraphs=passage_overlap_paragraphs,
+        )
 
 
 def _infer_document_role(relative_path: str) -> str:
@@ -298,11 +409,10 @@ def _sync_book_unlocked(
     root = Path(book_dir).expanduser().resolve()
     if not root.is_dir():
         raise NotADirectoryError(f"pasta do livro não encontrada: {root}")
-    manuscript_path = _resolve_manuscript(root, manuscript)
-    relative_path = manuscript_path.relative_to(root).as_posix()
+    resolved = _resolve_manuscript_source(root, manuscript)
+    relative_path = resolved.relative_path
     effective_document_role = document_role or _infer_document_role(relative_path)
-    raw = manuscript_path.read_bytes()
-    source_sha256 = hashlib.sha256(raw).hexdigest()
+    source_sha256 = resolved.source_sha256
     signature = _parser_signature(
         chapter_heading_level, passage_target_words, passage_overlap_paragraphs
     )
@@ -354,7 +464,7 @@ def _sync_book_unlocked(
             ).fetchone()
             return SyncReport(
                 database_path=str(db_path),
-                manuscript_path=str(manuscript_path),
+                manuscript_path=resolved.manuscript_path,
                 source_sha256=source_sha256,
                 skipped=True,
                 chapters=counts[0],
@@ -368,13 +478,12 @@ def _sync_book_unlocked(
                 materialization_merkle_root=existing_roots["materialization"],
             )
 
-        parsed = parse_markdown(
-            manuscript_path,
+        parsed = _parse_resolved_manuscript(
+            resolved,
             chapter_heading_level=chapter_heading_level,
             passage_target_words=passage_target_words,
             passage_overlap_paragraphs=passage_overlap_paragraphs,
         )
-        stat = manuscript_path.stat()
         inserted = updated = unchanged = deleted = passage_count = 0
 
         with transaction(connection):
@@ -711,8 +820,8 @@ def _sync_book_unlocked(
                    WHERE id = ?""",
                 (
                     source_sha256,
-                    parsed.byte_size,
-                    stat.st_mtime_ns,
+                    resolved.byte_size,
+                    resolved.modified_ns,
                     signature,
                     document_id,
                 ),
@@ -742,7 +851,7 @@ def _sync_book_unlocked(
         connection.execute("PRAGMA optimize")
         return SyncReport(
             database_path=str(db_path),
-            manuscript_path=str(manuscript_path),
+            manuscript_path=resolved.manuscript_path,
             source_sha256=source_sha256,
             skipped=False,
             chapters=len(parsed.chapters),
@@ -773,9 +882,9 @@ def sync_book(
     from shared.reliability import recorded_sync_attempt, writer_lease
 
     root = Path(book_dir).expanduser().resolve()
-    manuscript_path = _resolve_manuscript(root, manuscript)
-    relative_path = manuscript_path.relative_to(root).as_posix()
-    source_sha256 = hashlib.sha256(manuscript_path.read_bytes()).hexdigest()
+    if not root.is_dir():
+        raise NotADirectoryError(f"pasta do livro não encontrada: {root}")
+    resolved = _resolve_manuscript_source(root, manuscript)
     signature = _parser_signature(
         chapter_heading_level, passage_target_words, passage_overlap_paragraphs
     )
@@ -783,13 +892,13 @@ def sync_book(
     with writer_lease(db_path, lease_name="harness-sync"):
         with recorded_sync_attempt(
             db_path,
-            document_relative_path=relative_path,
-            source_sha256=source_sha256,
+            document_relative_path=resolved.relative_path,
+            source_sha256=resolved.source_sha256,
             parser_version=signature,
         ):
             return _sync_book_unlocked(
                 root,
-                manuscript=manuscript_path,
+                manuscript=resolved.file_path if resolved.file_path is not None else manuscript,
                 chapter_heading_level=chapter_heading_level,
                 passage_target_words=passage_target_words,
                 passage_overlap_paragraphs=passage_overlap_paragraphs,
